@@ -1,0 +1,4713 @@
+{
+  "source": "data/processed/test_predictions_main.parquet",
+  "thresholds": {
+    "model": 0.29350623027291706,
+    "since_last_rule": 1.0625,
+    "historical_rate": 0.12298314808174973,
+    "persistence": 0.5
+  },
+  "slice_definitions": {
+    "time_bands": {
+      "early 05:00-07:00": [
+        0,
+        14
+      ],
+      "AM peak 07:00-09:30": [
+        14,
+        19
+      ],
+      "midday 09:30-16:00": [
+        19,
+        32
+      ],
+      "PM peak 16:00-18:30": [
+        32,
+        37
+      ],
+      "evening 18:30-21:00": [
+        37,
+        42
+      ],
+      "late 21:00-close": [
+        42,
+        99
+      ]
+    },
+    "snow_day_cm": 2.5,
+    "heavy_snow_day_cm": 10.0,
+    "heavy_rain_mm_per_h": 2.5,
+    "cold_c": -10.0,
+    "hot_c": 30.0
+  },
+  "overall": {
+    "n": 555862,
+    "positives": 115024,
+    "base_rate": 0.2069,
+    "model": {
+      "precision": 0.4739,
+      "recall": 0.6769,
+      "f1": 0.5575,
+      "pr_auc": 0.6364,
+      "tp": 77864,
+      "fp": 86440,
+      "fn": 37160
+    },
+    "since_last_rule": {
+      "precision": 0.491,
+      "recall": 0.4216,
+      "f1": 0.4536,
+      "pr_auc": 0.5207,
+      "tp": 48495,
+      "fp": 50282,
+      "fn": 66529
+    },
+    "historical_rate": {
+      "precision": 0.2444,
+      "recall": 0.7306,
+      "f1": 0.3663,
+      "pr_auc": 0.2459,
+      "tp": 84040,
+      "fp": 259834,
+      "fn": 30984
+    },
+    "persistence": {
+      "precision": 0.325,
+      "recall": 0.3124,
+      "f1": 0.3185,
+      "pr_auc": 0.2438,
+      "tp": 35928,
+      "fp": 74634,
+      "fn": 79096
+    }
+  },
+  "data_quality": {
+    "rule": "station-direction-days with LAMP headway missing for > 50% of departures",
+    "flagged_station_direction_days": [
+      {
+        "split": "test",
+        "station": "Park Street",
+        "direction": "southbound (to Ashmont/Braintree)",
+        "days": 109,
+        "first": 20260813,
+        "last": 20261130
+      },
+      {
+        "split": "test",
+        "station": "Quincy Adams",
+        "direction": "northbound (to Alewife)",
+        "days": 1,
+        "first": 20261107,
+        "last": 20261107
+      },
+      {
+        "split": "train",
+        "station": "Harvard",
+        "direction": "northbound (to Alewife)",
+        "days": 2,
+        "first": 20240629,
+        "last": 20240630
+      },
+      {
+        "split": "train",
+        "station": "North Quincy",
+        "direction": "northbound (to Alewife)",
+        "days": 2,
+        "first": 20240826,
+        "last": 20241124
+      },
+      {
+        "split": "train",
+        "station": "Park Street",
+        "direction": "northbound (to Alewife)",
+        "days": 1,
+        "first": 20240506,
+        "last": 20240506
+      },
+      {
+        "split": "train",
+        "station": "Park Street",
+        "direction": "southbound (to Ashmont/Braintree)",
+        "days": 1,
+        "first": 20240504,
+        "last": 20240504
+      },
+      {
+        "split": "train",
+        "station": "Savin Hill",
+        "direction": "northbound (to Alewife)",
+        "days": 1,
+        "first": 20250420,
+        "last": 20250420
+      },
+      {
+        "split": "train",
+        "station": "Shawmut",
+        "direction": "southbound (to Ashmont/Braintree)",
+        "days": 7,
+        "first": 20250418,
+        "last": 20250429
+      },
+      {
+        "split": "val",
+        "station": "Kendall/MIT",
+        "direction": "northbound (to Alewife)",
+        "days": 1,
+        "first": 20250719,
+        "last": 20250719
+      }
+    ],
+    "test_rows_flagged": 4331,
+    "test_flagged_rows_metrics": {
+      "n": 4331,
+      "positives": 73,
+      "base_rate": 0.0169,
+      "model": {
+        "precision": 0.02,
+        "recall": 0.6301,
+        "f1": 0.0387,
+        "pr_auc": 0.0313,
+        "tp": 46,
+        "fp": 2256,
+        "fn": 27
+      },
+      "since_last_rule": {
+        "precision": 0.0352,
+        "recall": 0.3562,
+        "f1": 0.064,
+        "pr_auc": 0.051,
+        "tp": 26,
+        "fp": 713,
+        "fn": 47
+      },
+      "historical_rate": {
+        "precision": 0.0162,
+        "recall": 0.589,
+        "f1": 0.0316,
+        "pr_auc": 0.017,
+        "tp": 43,
+        "fp": 2609,
+        "fn": 30
+      }
+    },
+    "test_excluding_flagged": {
+      "n": 551531,
+      "positives": 114951,
+      "base_rate": 0.2084,
+      "model": {
+        "precision": 0.4804,
+        "recall": 0.677,
+        "f1": 0.562,
+        "pr_auc": 0.6437,
+        "tp": 77818,
+        "fp": 84184,
+        "fn": 37133
+      },
+      "since_last_rule": {
+        "precision": 0.4944,
+        "recall": 0.4216,
+        "f1": 0.4551,
+        "pr_auc": 0.5241,
+        "tp": 48469,
+        "fp": 49569,
+        "fn": 66482
+      },
+      "historical_rate": {
+        "precision": 0.2462,
+        "recall": 0.7307,
+        "f1": 0.3683,
+        "pr_auc": 0.2476,
+        "tp": 83997,
+        "fp": 257225,
+        "fn": 30954
+      },
+      "persistence": {
+        "precision": 0.3251,
+        "recall": 0.3125,
+        "f1": 0.3186,
+        "pr_auc": 0.2449,
+        "tp": 35920,
+        "fp": 74581,
+        "fn": 79031
+      }
+    }
+  },
+  "kendall_mit": {
+    "all": {
+      "n": 27022,
+      "positives": 7113,
+      "base_rate": 0.2632,
+      "model": {
+        "precision": 0.4497,
+        "recall": 0.6831,
+        "f1": 0.5424,
+        "pr_auc": 0.6257,
+        "tp": 4859,
+        "fp": 5946,
+        "fn": 2254
+      },
+      "since_last_rule": {
+        "precision": 0.5183,
+        "recall": 0.3733,
+        "f1": 0.434,
+        "pr_auc": 0.5314,
+        "tp": 2655,
+        "fp": 2468,
+        "fn": 4458
+      },
+      "historical_rate": {
+        "precision": 0.3089,
+        "recall": 0.7195,
+        "f1": 0.4322,
+        "pr_auc": 0.3066,
+        "tp": 5118,
+        "fp": 11453,
+        "fn": 1995
+      },
+      "persistence": {
+        "precision": 0.3384,
+        "recall": 0.3312,
+        "f1": 0.3348,
+        "pr_auc": 0.2881,
+        "tp": 2356,
+        "fp": 4606,
+        "fn": 4757
+      }
+    },
+    "by_direction": {
+      "northbound (to Alewife)": {
+        "n": 13402,
+        "positives": 4191,
+        "base_rate": 0.3127,
+        "model": {
+          "precision": 0.4535,
+          "recall": 0.7251,
+          "f1": 0.558,
+          "pr_auc": 0.6402,
+          "tp": 3039,
+          "fp": 3662,
+          "fn": 1152
+        },
+        "since_last_rule": {
+          "precision": 0.565,
+          "recall": 0.3713,
+          "f1": 0.4481,
+          "pr_auc": 0.57,
+          "tp": 1556,
+          "fp": 1198,
+          "fn": 2635
+        },
+        "historical_rate": {
+          "precision": 0.3576,
+          "recall": 0.7077,
+          "f1": 0.4751,
+          "pr_auc": 0.3543,
+          "tp": 2966,
+          "fp": 5329,
+          "fn": 1225
+        },
+        "persistence": {
+          "precision": 0.3661,
+          "recall": 0.3598,
+          "f1": 0.3629,
+          "pr_auc": 0.3319,
+          "tp": 1508,
+          "fp": 2611,
+          "fn": 2683
+        }
+      },
+      "southbound (to Ashmont/Braintree)": {
+        "n": 13620,
+        "positives": 2922,
+        "base_rate": 0.2145,
+        "model": {
+          "precision": 0.4435,
+          "recall": 0.6229,
+          "f1": 0.5181,
+          "pr_auc": 0.6009,
+          "tp": 1820,
+          "fp": 2284,
+          "fn": 1102
+        },
+        "since_last_rule": {
+          "precision": 0.4639,
+          "recall": 0.3761,
+          "f1": 0.4154,
+          "pr_auc": 0.4901,
+          "tp": 1099,
+          "fp": 1270,
+          "fn": 1823
+        },
+        "historical_rate": {
+          "precision": 0.26,
+          "recall": 0.7365,
+          "f1": 0.3844,
+          "pr_auc": 0.2589,
+          "tp": 2152,
+          "fp": 6124,
+          "fn": 770
+        },
+        "persistence": {
+          "precision": 0.2983,
+          "recall": 0.2902,
+          "f1": 0.2942,
+          "pr_auc": 0.2388,
+          "tp": 848,
+          "fp": 1995,
+          "fn": 2074
+        }
+      }
+    },
+    "by_direction_x_time_band": {
+      "southbound (to Ashmont/Braintree)": {
+        "early 05:00-07:00": {
+          "n": 1192,
+          "positives": 179,
+          "base_rate": 0.1502,
+          "model": {
+            "precision": 0.5042,
+            "recall": 0.676,
+            "f1": 0.5776,
+            "pr_auc": 0.631,
+            "tp": 121,
+            "fp": 119,
+            "fn": 58
+          },
+          "since_last_rule": {
+            "precision": 0.5204,
+            "recall": 0.2849,
+            "f1": 0.3682,
+            "pr_auc": 0.4622,
+            "tp": 51,
+            "fp": 47,
+            "fn": 128
+          },
+          "historical_rate": {
+            "precision": 0.342,
+            "recall": 0.7374,
+            "f1": 0.4673,
+            "pr_auc": 0.3017,
+            "tp": 132,
+            "fp": 254,
+            "fn": 47
+          }
+        },
+        "AM peak 07:00-09:30": {
+          "n": 1697,
+          "positives": 368,
+          "base_rate": 0.2169,
+          "model": {
+            "precision": 0.4187,
+            "recall": 0.644,
+            "f1": 0.5075,
+            "pr_auc": 0.5962,
+            "tp": 237,
+            "fp": 329,
+            "fn": 131
+          },
+          "since_last_rule": {
+            "precision": 0.4305,
+            "recall": 0.3451,
+            "f1": 0.3831,
+            "pr_auc": 0.4586,
+            "tp": 127,
+            "fp": 168,
+            "fn": 241
+          },
+          "historical_rate": {
+            "precision": 0.2628,
+            "recall": 0.7935,
+            "f1": 0.3949,
+            "pr_auc": 0.2741,
+            "tp": 292,
+            "fp": 819,
+            "fn": 76
+          }
+        },
+        "midday 09:30-16:00": {
+          "n": 4420,
+          "positives": 983,
+          "base_rate": 0.2224,
+          "model": {
+            "precision": 0.4152,
+            "recall": 0.6205,
+            "f1": 0.4976,
+            "pr_auc": 0.5822,
+            "tp": 610,
+            "fp": 859,
+            "fn": 373
+          },
+          "since_last_rule": {
+            "precision": 0.441,
+            "recall": 0.3764,
+            "f1": 0.4061,
+            "pr_auc": 0.4831,
+            "tp": 370,
+            "fp": 469,
+            "fn": 613
+          },
+          "historical_rate": {
+            "precision": 0.2598,
+            "recall": 0.7792,
+            "f1": 0.3897,
+            "pr_auc": 0.2668,
+            "tp": 766,
+            "fp": 2182,
+            "fn": 217
+          }
+        },
+        "PM peak 16:00-18:30": {
+          "n": 1700,
+          "positives": 422,
+          "base_rate": 0.2482,
+          "model": {
+            "precision": 0.4667,
+            "recall": 0.6303,
+            "f1": 0.5363,
+            "pr_auc": 0.6405,
+            "tp": 266,
+            "fp": 304,
+            "fn": 156
+          },
+          "since_last_rule": {
+            "precision": 0.5449,
+            "recall": 0.3886,
+            "f1": 0.4537,
+            "pr_auc": 0.5387,
+            "tp": 164,
+            "fp": 137,
+            "fn": 258
+          },
+          "historical_rate": {
+            "precision": 0.2771,
+            "recall": 0.8555,
+            "f1": 0.4186,
+            "pr_auc": 0.3,
+            "tp": 361,
+            "fp": 942,
+            "fn": 61
+          }
+        },
+        "evening 18:30-21:00": {
+          "n": 1696,
+          "positives": 433,
+          "base_rate": 0.2553,
+          "model": {
+            "precision": 0.4485,
+            "recall": 0.7344,
+            "f1": 0.5569,
+            "pr_auc": 0.648,
+            "tp": 318,
+            "fp": 391,
+            "fn": 115
+          },
+          "since_last_rule": {
+            "precision": 0.5152,
+            "recall": 0.4296,
+            "f1": 0.4685,
+            "pr_auc": 0.5531,
+            "tp": 186,
+            "fp": 175,
+            "fn": 247
+          },
+          "historical_rate": {
+            "precision": 0.2801,
+            "recall": 0.8753,
+            "f1": 0.4244,
+            "pr_auc": 0.293,
+            "tp": 379,
+            "fp": 974,
+            "fn": 54
+          }
+        },
+        "late 21:00-close": {
+          "n": 2915,
+          "positives": 537,
+          "base_rate": 0.1842,
+          "model": {
+            "precision": 0.4873,
+            "recall": 0.4991,
+            "f1": 0.4931,
+            "pr_auc": 0.5647,
+            "tp": 268,
+            "fp": 282,
+            "fn": 269
+          },
+          "since_last_rule": {
+            "precision": 0.4232,
+            "recall": 0.3743,
+            "f1": 0.3972,
+            "pr_auc": 0.4603,
+            "tp": 201,
+            "fp": 274,
+            "fn": 336
+          },
+          "historical_rate": {
+            "precision": 0.1889,
+            "recall": 0.4134,
+            "f1": 0.2593,
+            "pr_auc": 0.1767,
+            "tp": 222,
+            "fp": 953,
+            "fn": 315
+          }
+        }
+      },
+      "northbound (to Alewife)": {
+        "early 05:00-07:00": {
+          "n": 955,
+          "positives": 219,
+          "base_rate": 0.2293,
+          "model": {
+            "precision": 0.3061,
+            "recall": 0.8037,
+            "f1": 0.4433,
+            "pr_auc": 0.5102,
+            "tp": 176,
+            "fp": 399,
+            "fn": 43
+          },
+          "since_last_rule": {
+            "precision": 0.4403,
+            "recall": 0.3196,
+            "f1": 0.3704,
+            "pr_auc": 0.4438,
+            "tp": 70,
+            "fp": 89,
+            "fn": 149
+          },
+          "historical_rate": {
+            "precision": 0.3212,
+            "recall": 0.5662,
+            "f1": 0.4099,
+            "pr_auc": 0.3059,
+            "tp": 124,
+            "fp": 262,
+            "fn": 95
+          }
+        },
+        "AM peak 07:00-09:30": {
+          "n": 1697,
+          "positives": 508,
+          "base_rate": 0.2994,
+          "model": {
+            "precision": 0.403,
+            "recall": 0.7894,
+            "f1": 0.5336,
+            "pr_auc": 0.622,
+            "tp": 401,
+            "fp": 594,
+            "fn": 107
+          },
+          "since_last_rule": {
+            "precision": 0.5758,
+            "recall": 0.3366,
+            "f1": 0.4248,
+            "pr_auc": 0.5442,
+            "tp": 171,
+            "fp": 126,
+            "fn": 337
+          },
+          "historical_rate": {
+            "precision": 0.3537,
+            "recall": 0.7736,
+            "f1": 0.4855,
+            "pr_auc": 0.3624,
+            "tp": 393,
+            "fp": 718,
+            "fn": 115
+          }
+        },
+        "midday 09:30-16:00": {
+          "n": 4420,
+          "positives": 1564,
+          "base_rate": 0.3538,
+          "model": {
+            "precision": 0.4655,
+            "recall": 0.7762,
+            "f1": 0.582,
+            "pr_auc": 0.6614,
+            "tp": 1214,
+            "fp": 1394,
+            "fn": 350
+          },
+          "since_last_rule": {
+            "precision": 0.6074,
+            "recall": 0.3779,
+            "f1": 0.4659,
+            "pr_auc": 0.6064,
+            "tp": 591,
+            "fp": 382,
+            "fn": 973
+          },
+          "historical_rate": {
+            "precision": 0.3972,
+            "recall": 0.7487,
+            "f1": 0.5191,
+            "pr_auc": 0.3959,
+            "tp": 1171,
+            "fp": 1777,
+            "fn": 393
+          }
+        },
+        "PM peak 16:00-18:30": {
+          "n": 1700,
+          "positives": 630,
+          "base_rate": 0.3706,
+          "model": {
+            "precision": 0.4899,
+            "recall": 0.8048,
+            "f1": 0.609,
+            "pr_auc": 0.7182,
+            "tp": 507,
+            "fp": 528,
+            "fn": 123
+          },
+          "since_last_rule": {
+            "precision": 0.6434,
+            "recall": 0.4095,
+            "f1": 0.5005,
+            "pr_auc": 0.6378,
+            "tp": 258,
+            "fp": 143,
+            "fn": 372
+          },
+          "historical_rate": {
+            "precision": 0.4221,
+            "recall": 0.873,
+            "f1": 0.5691,
+            "pr_auc": 0.4408,
+            "tp": 550,
+            "fp": 753,
+            "fn": 80
+          }
+        },
+        "evening 18:30-21:00": {
+          "n": 1696,
+          "positives": 589,
+          "base_rate": 0.3473,
+          "model": {
+            "precision": 0.5012,
+            "recall": 0.7317,
+            "f1": 0.5949,
+            "pr_auc": 0.6747,
+            "tp": 431,
+            "fp": 429,
+            "fn": 158
+          },
+          "since_last_rule": {
+            "precision": 0.5896,
+            "recall": 0.3854,
+            "f1": 0.4661,
+            "pr_auc": 0.6025,
+            "tp": 227,
+            "fp": 158,
+            "fn": 362
+          },
+          "historical_rate": {
+            "precision": 0.3607,
+            "recall": 0.8285,
+            "f1": 0.5026,
+            "pr_auc": 0.3756,
+            "tp": 488,
+            "fp": 865,
+            "fn": 101
+          }
+        },
+        "late 21:00-close": {
+          "n": 2934,
+          "positives": 681,
+          "base_rate": 0.2321,
+          "model": {
+            "precision": 0.4936,
+            "recall": 0.4552,
+            "f1": 0.4736,
+            "pr_auc": 0.5653,
+            "tp": 310,
+            "fp": 318,
+            "fn": 371
+          },
+          "since_last_rule": {
+            "precision": 0.4434,
+            "recall": 0.351,
+            "f1": 0.3918,
+            "pr_auc": 0.4813,
+            "tp": 239,
+            "fp": 300,
+            "fn": 442
+          },
+          "historical_rate": {
+            "precision": 0.201,
+            "recall": 0.3524,
+            "f1": 0.256,
+            "pr_auc": 0.2016,
+            "tp": 240,
+            "fp": 954,
+            "fn": 441
+          }
+        }
+      }
+    },
+    "planned_headway_min_median": {
+      "southbound (to Ashmont/Braintree)": {
+        "AM peak 07:00-09:30": 5.0,
+        "PM peak 16:00-18:30": 5.0,
+        "early 05:00-07:00": 7.0,
+        "evening 18:30-21:00": 5.0,
+        "late 21:00-close": 6.0,
+        "midday 09:30-16:00": 5.0
+      },
+      "northbound (to Alewife)": {
+        "AM peak 07:00-09:30": 5.0,
+        "PM peak 16:00-18:30": 5.0,
+        "early 05:00-07:00": 4.5,
+        "evening 18:30-21:00": 5.0,
+        "late 21:00-close": 6.5,
+        "midday 09:30-16:00": 5.0
+      }
+    },
+    "by_direction_x_phase": {
+      "southbound (to Ashmont/Braintree)": {
+        "continuation": {
+          "n": 2864,
+          "positives": 869,
+          "base_rate": 0.3034,
+          "model": {
+            "precision": 0.5148,
+            "recall": 0.7618,
+            "f1": 0.6144,
+            "pr_auc": 0.7379,
+            "tp": 662,
+            "fp": 624,
+            "fn": 207
+          },
+          "since_last_rule": {
+            "precision": 0.659,
+            "recall": 0.4269,
+            "f1": 0.5182,
+            "pr_auc": 0.6305,
+            "tp": 371,
+            "fp": 192,
+            "fn": 498
+          },
+          "historical_rate": {
+            "precision": 0.3279,
+            "recall": 0.8067,
+            "f1": 0.4662,
+            "pr_auc": 0.3317,
+            "tp": 701,
+            "fp": 1437,
+            "fn": 168
+          }
+        },
+        "no previous bin": {
+          "n": 341,
+          "positives": 5,
+          "base_rate": 0.0147,
+          "model": {
+            "precision": 0.6667,
+            "recall": 0.4,
+            "f1": 0.5,
+            "pr_auc": 0.5443,
+            "tp": 2,
+            "fp": 1,
+            "fn": 3
+          },
+          "since_last_rule": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714,
+            "pr_auc": 0.4088,
+            "tp": 2,
+            "fp": 0,
+            "fn": 3
+          },
+          "historical_rate": {
+            "precision": 0.3333,
+            "recall": 0.2,
+            "f1": 0.25,
+            "pr_auc": 0.231,
+            "tp": 1,
+            "fp": 2,
+            "fn": 4
+          }
+        },
+        "onset": {
+          "n": 10415,
+          "positives": 2048,
+          "base_rate": 0.1966,
+          "model": {
+            "precision": 0.4107,
+            "recall": 0.5645,
+            "f1": 0.4754,
+            "pr_auc": 0.535,
+            "tp": 1156,
+            "fp": 1659,
+            "fn": 892
+          },
+          "since_last_rule": {
+            "precision": 0.4024,
+            "recall": 0.3545,
+            "f1": 0.3769,
+            "pr_auc": 0.4393,
+            "tp": 726,
+            "fp": 1078,
+            "fn": 1322
+          },
+          "historical_rate": {
+            "precision": 0.2363,
+            "recall": 0.708,
+            "f1": 0.3544,
+            "pr_auc": 0.2336,
+            "tp": 1450,
+            "fp": 4685,
+            "fn": 598
+          }
+        }
+      },
+      "northbound (to Alewife)": {
+        "continuation": {
+          "n": 4136,
+          "positives": 1525,
+          "base_rate": 0.3687,
+          "model": {
+            "precision": 0.498,
+            "recall": 0.7436,
+            "f1": 0.5965,
+            "pr_auc": 0.6861,
+            "tp": 1134,
+            "fp": 1143,
+            "fn": 391
+          },
+          "since_last_rule": {
+            "precision": 0.654,
+            "recall": 0.3495,
+            "f1": 0.4556,
+            "pr_auc": 0.6131,
+            "tp": 533,
+            "fp": 282,
+            "fn": 992
+          },
+          "historical_rate": {
+            "precision": 0.4011,
+            "recall": 0.7934,
+            "f1": 0.5328,
+            "pr_auc": 0.4012,
+            "tp": 1210,
+            "fp": 1807,
+            "fn": 315
+          }
+        },
+        "no previous bin": {
+          "n": 341,
+          "positives": 42,
+          "base_rate": 0.1232,
+          "model": {
+            "precision": 0.1508,
+            "recall": 0.6429,
+            "f1": 0.2443,
+            "pr_auc": 0.1691,
+            "tp": 27,
+            "fp": 152,
+            "fn": 15
+          },
+          "since_last_rule": {
+            "precision": 1.0,
+            "recall": 0.0238,
+            "f1": 0.0465,
+            "pr_auc": 0.144,
+            "tp": 1,
+            "fp": 0,
+            "fn": 41
+          },
+          "historical_rate": {
+            "precision": 0.3333,
+            "recall": 0.0238,
+            "f1": 0.0444,
+            "pr_auc": 0.162,
+            "tp": 1,
+            "fp": 2,
+            "fn": 41
+          }
+        },
+        "onset": {
+          "n": 8925,
+          "positives": 2624,
+          "base_rate": 0.294,
+          "model": {
+            "precision": 0.4424,
+            "recall": 0.7157,
+            "f1": 0.5468,
+            "pr_auc": 0.6278,
+            "tp": 1878,
+            "fp": 2367,
+            "fn": 746
+          },
+          "since_last_rule": {
+            "precision": 0.5273,
+            "recall": 0.3895,
+            "f1": 0.448,
+            "pr_auc": 0.5567,
+            "tp": 1022,
+            "fp": 916,
+            "fn": 1602
+          },
+          "historical_rate": {
+            "precision": 0.3327,
+            "recall": 0.6688,
+            "f1": 0.4444,
+            "pr_auc": 0.3291,
+            "tp": 1755,
+            "fp": 3520,
+            "fn": 869
+          }
+        }
+      }
+    },
+    "gap_not_in_progress_by_direction": {
+      "northbound (to Alewife)": {
+        "n": 12895,
+        "positives": 3684,
+        "base_rate": 0.2857,
+        "model": {
+          "precision": 0.4088,
+          "recall": 0.6873,
+          "f1": 0.5127,
+          "pr_auc": 0.5278,
+          "tp": 2532,
+          "fp": 3662,
+          "fn": 1152
+        },
+        "since_last_rule": {
+          "precision": 0.4668,
+          "recall": 0.2847,
+          "f1": 0.3537,
+          "pr_auc": 0.443,
+          "tp": 1049,
+          "fp": 1198,
+          "fn": 2635
+        },
+        "historical_rate": {
+          "precision": 0.3268,
+          "recall": 0.7022,
+          "f1": 0.446,
+          "pr_auc": 0.3233,
+          "tp": 2587,
+          "fp": 5329,
+          "fn": 1097
+        }
+      },
+      "southbound (to Ashmont/Braintree)": {
+        "n": 13277,
+        "positives": 2579,
+        "base_rate": 0.1942,
+        "model": {
+          "precision": 0.3927,
+          "recall": 0.5727,
+          "f1": 0.4659,
+          "pr_auc": 0.4873,
+          "tp": 1477,
+          "fp": 2284,
+          "fn": 1102
+        },
+        "since_last_rule": {
+          "precision": 0.3731,
+          "recall": 0.2931,
+          "f1": 0.3283,
+          "pr_auc": 0.3575,
+          "tp": 756,
+          "fp": 1270,
+          "fn": 1823
+        },
+        "historical_rate": {
+          "precision": 0.235,
+          "recall": 0.7294,
+          "f1": 0.3554,
+          "pr_auc": 0.2335,
+          "tp": 1881,
+          "fp": 6124,
+          "fn": 698
+        }
+      }
+    }
+  },
+  "by_station": {
+    "Alewife": {
+      "n": 13569,
+      "positives": 2100,
+      "base_rate": 0.1548,
+      "model": {
+        "precision": 0.4065,
+        "recall": 0.561,
+        "f1": 0.4714,
+        "pr_auc": 0.548,
+        "tp": 1178,
+        "fp": 1720,
+        "fn": 922
+      },
+      "since_last_rule": {
+        "precision": 0.3927,
+        "recall": 0.401,
+        "f1": 0.3968,
+        "pr_auc": 0.4511,
+        "tp": 842,
+        "fp": 1302,
+        "fn": 1258
+      },
+      "historical_rate": {
+        "precision": 0.181,
+        "recall": 0.7086,
+        "f1": 0.2883,
+        "pr_auc": 0.1821,
+        "tp": 1488,
+        "fp": 6735,
+        "fn": 612
+      }
+    },
+    "Davis": {
+      "n": 27329,
+      "positives": 6782,
+      "base_rate": 0.2482,
+      "model": {
+        "precision": 0.4555,
+        "recall": 0.6749,
+        "f1": 0.5439,
+        "pr_auc": 0.623,
+        "tp": 4577,
+        "fp": 5472,
+        "fn": 2205
+      },
+      "since_last_rule": {
+        "precision": 0.5088,
+        "recall": 0.3797,
+        "f1": 0.4349,
+        "pr_auc": 0.5244,
+        "tp": 2575,
+        "fp": 2486,
+        "fn": 4207
+      },
+      "historical_rate": {
+        "precision": 0.2813,
+        "recall": 0.7004,
+        "f1": 0.4014,
+        "pr_auc": 0.2793,
+        "tp": 4750,
+        "fp": 12134,
+        "fn": 2032
+      }
+    },
+    "Porter": {
+      "n": 27296,
+      "positives": 6597,
+      "base_rate": 0.2417,
+      "model": {
+        "precision": 0.4579,
+        "recall": 0.682,
+        "f1": 0.5479,
+        "pr_auc": 0.6289,
+        "tp": 4499,
+        "fp": 5327,
+        "fn": 2098
+      },
+      "since_last_rule": {
+        "precision": 0.511,
+        "recall": 0.3975,
+        "f1": 0.4471,
+        "pr_auc": 0.5312,
+        "tp": 2622,
+        "fp": 2509,
+        "fn": 3975
+      },
+      "historical_rate": {
+        "precision": 0.2764,
+        "recall": 0.7059,
+        "f1": 0.3972,
+        "pr_auc": 0.2695,
+        "tp": 4657,
+        "fp": 12194,
+        "fn": 1940
+      }
+    },
+    "Harvard": {
+      "n": 27085,
+      "positives": 6976,
+      "base_rate": 0.2576,
+      "model": {
+        "precision": 0.4542,
+        "recall": 0.7013,
+        "f1": 0.5513,
+        "pr_auc": 0.6283,
+        "tp": 4892,
+        "fp": 5879,
+        "fn": 2084
+      },
+      "since_last_rule": {
+        "precision": 0.5235,
+        "recall": 0.4064,
+        "f1": 0.4576,
+        "pr_auc": 0.5431,
+        "tp": 2835,
+        "fp": 2580,
+        "fn": 4141
+      },
+      "historical_rate": {
+        "precision": 0.2993,
+        "recall": 0.7124,
+        "f1": 0.4215,
+        "pr_auc": 0.2959,
+        "tp": 4970,
+        "fp": 11637,
+        "fn": 2006
+      }
+    },
+    "Central": {
+      "n": 27082,
+      "positives": 7001,
+      "base_rate": 0.2585,
+      "model": {
+        "precision": 0.455,
+        "recall": 0.6799,
+        "f1": 0.5452,
+        "pr_auc": 0.6291,
+        "tp": 4760,
+        "fp": 5701,
+        "fn": 2241
+      },
+      "since_last_rule": {
+        "precision": 0.5294,
+        "recall": 0.3858,
+        "f1": 0.4463,
+        "pr_auc": 0.5372,
+        "tp": 2701,
+        "fp": 2401,
+        "fn": 4300
+      },
+      "historical_rate": {
+        "precision": 0.3032,
+        "recall": 0.719,
+        "f1": 0.4266,
+        "pr_auc": 0.3009,
+        "tp": 5034,
+        "fp": 11567,
+        "fn": 1967
+      }
+    },
+    "Kendall/MIT": {
+      "n": 27022,
+      "positives": 7113,
+      "base_rate": 0.2632,
+      "model": {
+        "precision": 0.4497,
+        "recall": 0.6831,
+        "f1": 0.5424,
+        "pr_auc": 0.6257,
+        "tp": 4859,
+        "fp": 5946,
+        "fn": 2254
+      },
+      "since_last_rule": {
+        "precision": 0.5183,
+        "recall": 0.3733,
+        "f1": 0.434,
+        "pr_auc": 0.5314,
+        "tp": 2655,
+        "fp": 2468,
+        "fn": 4458
+      },
+      "historical_rate": {
+        "precision": 0.3089,
+        "recall": 0.7195,
+        "f1": 0.4322,
+        "pr_auc": 0.3066,
+        "tp": 5118,
+        "fp": 11453,
+        "fn": 1995
+      }
+    },
+    "Charles/MGH": {
+      "n": 26853,
+      "positives": 7199,
+      "base_rate": 0.2681,
+      "model": {
+        "precision": 0.4491,
+        "recall": 0.6911,
+        "f1": 0.5444,
+        "pr_auc": 0.6258,
+        "tp": 4975,
+        "fp": 6102,
+        "fn": 2224
+      },
+      "since_last_rule": {
+        "precision": 0.522,
+        "recall": 0.3859,
+        "f1": 0.4437,
+        "pr_auc": 0.5383,
+        "tp": 2778,
+        "fp": 2544,
+        "fn": 4421
+      },
+      "historical_rate": {
+        "precision": 0.3125,
+        "recall": 0.7193,
+        "f1": 0.4357,
+        "pr_auc": 0.3094,
+        "tp": 5178,
+        "fp": 11389,
+        "fn": 2021
+      }
+    },
+    "Park Street": {
+      "n": 27155,
+      "positives": 6408,
+      "base_rate": 0.236,
+      "model": {
+        "precision": 0.3695,
+        "recall": 0.7152,
+        "f1": 0.4872,
+        "pr_auc": 0.5389,
+        "tp": 4583,
+        "fp": 7821,
+        "fn": 1825
+      },
+      "since_last_rule": {
+        "precision": 0.4851,
+        "recall": 0.4032,
+        "f1": 0.4404,
+        "pr_auc": 0.5071,
+        "tp": 2584,
+        "fp": 2743,
+        "fn": 3824
+      },
+      "historical_rate": {
+        "precision": 0.2732,
+        "recall": 0.7171,
+        "f1": 0.3956,
+        "pr_auc": 0.27,
+        "tp": 4595,
+        "fp": 12225,
+        "fn": 1813
+      }
+    },
+    "Downtown Crossing": {
+      "n": 27577,
+      "positives": 7536,
+      "base_rate": 0.2733,
+      "model": {
+        "precision": 0.4512,
+        "recall": 0.6986,
+        "f1": 0.5483,
+        "pr_auc": 0.6269,
+        "tp": 5265,
+        "fp": 6403,
+        "fn": 2271
+      },
+      "since_last_rule": {
+        "precision": 0.5394,
+        "recall": 0.3802,
+        "f1": 0.446,
+        "pr_auc": 0.5462,
+        "tp": 2865,
+        "fp": 2446,
+        "fn": 4671
+      },
+      "historical_rate": {
+        "precision": 0.3186,
+        "recall": 0.7229,
+        "f1": 0.4423,
+        "pr_auc": 0.3177,
+        "tp": 5448,
+        "fp": 11652,
+        "fn": 2088
+      }
+    },
+    "South Station": {
+      "n": 27568,
+      "positives": 7685,
+      "base_rate": 0.2788,
+      "model": {
+        "precision": 0.4561,
+        "recall": 0.7012,
+        "f1": 0.5527,
+        "pr_auc": 0.6263,
+        "tp": 5389,
+        "fp": 6427,
+        "fn": 2296
+      },
+      "since_last_rule": {
+        "precision": 0.5397,
+        "recall": 0.3793,
+        "f1": 0.4455,
+        "pr_auc": 0.5436,
+        "tp": 2915,
+        "fp": 2486,
+        "fn": 4770
+      },
+      "historical_rate": {
+        "precision": 0.3251,
+        "recall": 0.7231,
+        "f1": 0.4486,
+        "pr_auc": 0.3228,
+        "tp": 5557,
+        "fp": 11534,
+        "fn": 2128
+      }
+    },
+    "Broadway": {
+      "n": 27027,
+      "positives": 8032,
+      "base_rate": 0.2972,
+      "model": {
+        "precision": 0.4649,
+        "recall": 0.7343,
+        "f1": 0.5694,
+        "pr_auc": 0.6531,
+        "tp": 5898,
+        "fp": 6788,
+        "fn": 2134
+      },
+      "since_last_rule": {
+        "precision": 0.5603,
+        "recall": 0.394,
+        "f1": 0.4627,
+        "pr_auc": 0.5706,
+        "tp": 3165,
+        "fp": 2484,
+        "fn": 4867
+      },
+      "historical_rate": {
+        "precision": 0.3448,
+        "recall": 0.7205,
+        "f1": 0.4664,
+        "pr_auc": 0.3423,
+        "tp": 5787,
+        "fp": 10998,
+        "fn": 2245
+      }
+    },
+    "Andrew": {
+      "n": 26608,
+      "positives": 8271,
+      "base_rate": 0.3108,
+      "model": {
+        "precision": 0.4727,
+        "recall": 0.7829,
+        "f1": 0.5894,
+        "pr_auc": 0.6656,
+        "tp": 6475,
+        "fp": 7224,
+        "fn": 1796
+      },
+      "since_last_rule": {
+        "precision": 0.5705,
+        "recall": 0.3894,
+        "f1": 0.4629,
+        "pr_auc": 0.5758,
+        "tp": 3221,
+        "fp": 2425,
+        "fn": 5050
+      },
+      "historical_rate": {
+        "precision": 0.3666,
+        "recall": 0.7351,
+        "f1": 0.4892,
+        "pr_auc": 0.3681,
+        "tp": 6080,
+        "fp": 10504,
+        "fn": 2191
+      }
+    },
+    "JFK/UMass": {
+      "n": 26881,
+      "positives": 8971,
+      "base_rate": 0.3337,
+      "model": {
+        "precision": 0.4842,
+        "recall": 0.8403,
+        "f1": 0.6143,
+        "pr_auc": 0.6969,
+        "tp": 7538,
+        "fp": 8031,
+        "fn": 1433
+      },
+      "since_last_rule": {
+        "precision": 0.6072,
+        "recall": 0.3924,
+        "f1": 0.4767,
+        "pr_auc": 0.6027,
+        "tp": 3520,
+        "fp": 2277,
+        "fn": 5451
+      },
+      "historical_rate": {
+        "precision": 0.3836,
+        "recall": 0.7144,
+        "f1": 0.4992,
+        "pr_auc": 0.3841,
+        "tp": 6409,
+        "fp": 10299,
+        "fn": 2562
+      }
+    },
+    "Savin Hill": {
+      "n": 26955,
+      "positives": 2936,
+      "base_rate": 0.1089,
+      "model": {
+        "precision": 0.6327,
+        "recall": 0.5204,
+        "f1": 0.5711,
+        "pr_auc": 0.6399,
+        "tp": 1528,
+        "fp": 887,
+        "fn": 1408
+      },
+      "since_last_rule": {
+        "precision": 0.4034,
+        "recall": 0.5473,
+        "f1": 0.4645,
+        "pr_auc": 0.5432,
+        "tp": 1607,
+        "fp": 2377,
+        "fn": 1329
+      },
+      "historical_rate": {
+        "precision": 0.1368,
+        "recall": 0.7813,
+        "f1": 0.2328,
+        "pr_auc": 0.1465,
+        "tp": 2294,
+        "fp": 14476,
+        "fn": 642
+      }
+    },
+    "Fields Corner": {
+      "n": 27209,
+      "positives": 3031,
+      "base_rate": 0.1114,
+      "model": {
+        "precision": 0.6247,
+        "recall": 0.5315,
+        "f1": 0.5743,
+        "pr_auc": 0.6496,
+        "tp": 1611,
+        "fp": 968,
+        "fn": 1420
+      },
+      "since_last_rule": {
+        "precision": 0.4017,
+        "recall": 0.5351,
+        "f1": 0.4589,
+        "pr_auc": 0.5384,
+        "tp": 1622,
+        "fp": 2416,
+        "fn": 1409
+      },
+      "historical_rate": {
+        "precision": 0.1396,
+        "recall": 0.7859,
+        "f1": 0.2372,
+        "pr_auc": 0.1556,
+        "tp": 2382,
+        "fp": 14675,
+        "fn": 649
+      }
+    },
+    "Shawmut": {
+      "n": 27208,
+      "positives": 3127,
+      "base_rate": 0.1149,
+      "model": {
+        "precision": 0.6317,
+        "recall": 0.5216,
+        "f1": 0.5714,
+        "pr_auc": 0.6393,
+        "tp": 1631,
+        "fp": 951,
+        "fn": 1496
+      },
+      "since_last_rule": {
+        "precision": 0.4009,
+        "recall": 0.5321,
+        "f1": 0.4573,
+        "pr_auc": 0.5275,
+        "tp": 1664,
+        "fp": 2487,
+        "fn": 1463
+      },
+      "historical_rate": {
+        "precision": 0.1437,
+        "recall": 0.7841,
+        "f1": 0.243,
+        "pr_auc": 0.1589,
+        "tp": 2452,
+        "fp": 14606,
+        "fn": 675
+      }
+    },
+    "Ashmont": {
+      "n": 13453,
+      "positives": 1258,
+      "base_rate": 0.0935,
+      "model": {
+        "precision": 0.6618,
+        "recall": 0.4356,
+        "f1": 0.5254,
+        "pr_auc": 0.5836,
+        "tp": 548,
+        "fp": 280,
+        "fn": 710
+      },
+      "since_last_rule": {
+        "precision": 0.3192,
+        "recall": 0.5334,
+        "f1": 0.3994,
+        "pr_auc": 0.4842,
+        "tp": 671,
+        "fp": 1431,
+        "fn": 587
+      },
+      "historical_rate": {
+        "precision": 0.1172,
+        "recall": 0.7687,
+        "f1": 0.2033,
+        "pr_auc": 0.1264,
+        "tp": 967,
+        "fp": 7287,
+        "fn": 291
+      }
+    },
+    "North Quincy": {
+      "n": 26792,
+      "positives": 3118,
+      "base_rate": 0.1164,
+      "model": {
+        "precision": 0.6399,
+        "recall": 0.5465,
+        "f1": 0.5895,
+        "pr_auc": 0.669,
+        "tp": 1704,
+        "fp": 959,
+        "fn": 1414
+      },
+      "since_last_rule": {
+        "precision": 0.4223,
+        "recall": 0.5449,
+        "f1": 0.4758,
+        "pr_auc": 0.5621,
+        "tp": 1699,
+        "fp": 2324,
+        "fn": 1419
+      },
+      "historical_rate": {
+        "precision": 0.1464,
+        "recall": 0.7781,
+        "f1": 0.2465,
+        "pr_auc": 0.1542,
+        "tp": 2426,
+        "fp": 14142,
+        "fn": 692
+      }
+    },
+    "Wollaston": {
+      "n": 26901,
+      "positives": 3040,
+      "base_rate": 0.113,
+      "model": {
+        "precision": 0.6222,
+        "recall": 0.5444,
+        "f1": 0.5807,
+        "pr_auc": 0.661,
+        "tp": 1655,
+        "fp": 1005,
+        "fn": 1385
+      },
+      "since_last_rule": {
+        "precision": 0.4182,
+        "recall": 0.5474,
+        "f1": 0.4741,
+        "pr_auc": 0.556,
+        "tp": 1664,
+        "fp": 2315,
+        "fn": 1376
+      },
+      "historical_rate": {
+        "precision": 0.1437,
+        "recall": 0.7859,
+        "f1": 0.243,
+        "pr_auc": 0.1509,
+        "tp": 2389,
+        "fp": 14233,
+        "fn": 651
+      }
+    },
+    "Quincy Center": {
+      "n": 27136,
+      "positives": 3304,
+      "base_rate": 0.1218,
+      "model": {
+        "precision": 0.632,
+        "recall": 0.5623,
+        "f1": 0.5951,
+        "pr_auc": 0.6775,
+        "tp": 1858,
+        "fp": 1082,
+        "fn": 1446
+      },
+      "since_last_rule": {
+        "precision": 0.4367,
+        "recall": 0.553,
+        "f1": 0.488,
+        "pr_auc": 0.5691,
+        "tp": 1827,
+        "fp": 2357,
+        "fn": 1477
+      },
+      "historical_rate": {
+        "precision": 0.1498,
+        "recall": 0.7657,
+        "f1": 0.2506,
+        "pr_auc": 0.1581,
+        "tp": 2530,
+        "fp": 14361,
+        "fn": 774
+      }
+    },
+    "Quincy Adams": {
+      "n": 27425,
+      "positives": 3242,
+      "base_rate": 0.1182,
+      "model": {
+        "precision": 0.6129,
+        "recall": 0.5441,
+        "f1": 0.5765,
+        "pr_auc": 0.6547,
+        "tp": 1764,
+        "fp": 1114,
+        "fn": 1478
+      },
+      "since_last_rule": {
+        "precision": 0.4189,
+        "recall": 0.5392,
+        "f1": 0.4715,
+        "pr_auc": 0.5376,
+        "tp": 1748,
+        "fp": 2425,
+        "fn": 1494
+      },
+      "historical_rate": {
+        "precision": 0.1469,
+        "recall": 0.7717,
+        "f1": 0.2468,
+        "pr_auc": 0.1555,
+        "tp": 2502,
+        "fp": 14528,
+        "fn": 740
+      }
+    },
+    "Braintree": {
+      "n": 13731,
+      "positives": 1297,
+      "base_rate": 0.0945,
+      "model": {
+        "precision": 0.6573,
+        "recall": 0.522,
+        "f1": 0.5819,
+        "pr_auc": 0.6348,
+        "tp": 677,
+        "fp": 353,
+        "fn": 620
+      },
+      "since_last_rule": {
+        "precision": 0.4172,
+        "recall": 0.5513,
+        "f1": 0.4749,
+        "pr_auc": 0.5546,
+        "tp": 715,
+        "fp": 999,
+        "fn": 582
+      },
+      "historical_rate": {
+        "precision": 0.1248,
+        "recall": 0.7918,
+        "f1": 0.2156,
+        "pr_auc": 0.1295,
+        "tp": 1027,
+        "fp": 7205,
+        "fn": 270
+      }
+    }
+  },
+  "by_station_direction": {
+    "Alewife | southbound (to Ashmont/Braintree)": {
+      "n": 13569,
+      "positives": 2100,
+      "base_rate": 0.1548,
+      "model": {
+        "precision": 0.4065,
+        "recall": 0.561,
+        "f1": 0.4714,
+        "pr_auc": 0.548,
+        "tp": 1178,
+        "fp": 1720,
+        "fn": 922
+      },
+      "since_last_rule": {
+        "precision": 0.3927,
+        "recall": 0.401,
+        "f1": 0.3968,
+        "pr_auc": 0.4511,
+        "tp": 842,
+        "fp": 1302,
+        "fn": 1258
+      },
+      "historical_rate": {
+        "precision": 0.181,
+        "recall": 0.7086,
+        "f1": 0.2883,
+        "pr_auc": 0.1821,
+        "tp": 1488,
+        "fp": 6735,
+        "fn": 612
+      },
+      "pr_auc_lift": 3.54
+    },
+    "Andrew | northbound (to Alewife)": {
+      "n": 13432,
+      "positives": 3875,
+      "base_rate": 0.2885,
+      "model": {
+        "precision": 0.4397,
+        "recall": 0.7342,
+        "f1": 0.55,
+        "pr_auc": 0.6148,
+        "tp": 2845,
+        "fp": 3625,
+        "fn": 1030
+      },
+      "since_last_rule": {
+        "precision": 0.5414,
+        "recall": 0.3817,
+        "f1": 0.4477,
+        "pr_auc": 0.5493,
+        "tp": 1479,
+        "fp": 1253,
+        "fn": 2396
+      },
+      "historical_rate": {
+        "precision": 0.3376,
+        "recall": 0.7218,
+        "f1": 0.46,
+        "pr_auc": 0.3329,
+        "tp": 2797,
+        "fp": 5489,
+        "fn": 1078
+      },
+      "pr_auc_lift": 2.131
+    },
+    "Andrew | southbound (to Ashmont/Braintree)": {
+      "n": 13176,
+      "positives": 4396,
+      "base_rate": 0.3336,
+      "model": {
+        "precision": 0.5021,
+        "recall": 0.8258,
+        "f1": 0.6245,
+        "pr_auc": 0.707,
+        "tp": 3630,
+        "fp": 3599,
+        "fn": 766
+      },
+      "since_last_rule": {
+        "precision": 0.5978,
+        "recall": 0.3963,
+        "f1": 0.4766,
+        "pr_auc": 0.6008,
+        "tp": 1742,
+        "fp": 1172,
+        "fn": 2654
+      },
+      "historical_rate": {
+        "precision": 0.3956,
+        "recall": 0.7468,
+        "f1": 0.5173,
+        "pr_auc": 0.4038,
+        "tp": 3283,
+        "fp": 5015,
+        "fn": 1113
+      },
+      "pr_auc_lift": 2.119
+    },
+    "Ashmont | northbound (to Alewife)": {
+      "n": 13453,
+      "positives": 1258,
+      "base_rate": 0.0935,
+      "model": {
+        "precision": 0.6618,
+        "recall": 0.4356,
+        "f1": 0.5254,
+        "pr_auc": 0.5836,
+        "tp": 548,
+        "fp": 280,
+        "fn": 710
+      },
+      "since_last_rule": {
+        "precision": 0.3192,
+        "recall": 0.5334,
+        "f1": 0.3994,
+        "pr_auc": 0.4842,
+        "tp": 671,
+        "fp": 1431,
+        "fn": 587
+      },
+      "historical_rate": {
+        "precision": 0.1172,
+        "recall": 0.7687,
+        "f1": 0.2033,
+        "pr_auc": 0.1264,
+        "tp": 967,
+        "fp": 7287,
+        "fn": 291
+      },
+      "pr_auc_lift": 6.242
+    },
+    "Braintree | northbound (to Alewife)": {
+      "n": 13731,
+      "positives": 1297,
+      "base_rate": 0.0945,
+      "model": {
+        "precision": 0.6573,
+        "recall": 0.522,
+        "f1": 0.5819,
+        "pr_auc": 0.6348,
+        "tp": 677,
+        "fp": 353,
+        "fn": 620
+      },
+      "since_last_rule": {
+        "precision": 0.4172,
+        "recall": 0.5513,
+        "f1": 0.4749,
+        "pr_auc": 0.5546,
+        "tp": 715,
+        "fp": 999,
+        "fn": 582
+      },
+      "historical_rate": {
+        "precision": 0.1248,
+        "recall": 0.7918,
+        "f1": 0.2156,
+        "pr_auc": 0.1295,
+        "tp": 1027,
+        "fp": 7205,
+        "fn": 270
+      },
+      "pr_auc_lift": 6.717
+    },
+    "Broadway | northbound (to Alewife)": {
+      "n": 13848,
+      "positives": 4066,
+      "base_rate": 0.2936,
+      "model": {
+        "precision": 0.4491,
+        "recall": 0.7002,
+        "f1": 0.5472,
+        "pr_auc": 0.6346,
+        "tp": 2847,
+        "fp": 3492,
+        "fn": 1219
+      },
+      "since_last_rule": {
+        "precision": 0.5525,
+        "recall": 0.3957,
+        "f1": 0.4612,
+        "pr_auc": 0.5681,
+        "tp": 1609,
+        "fp": 1303,
+        "fn": 2457
+      },
+      "historical_rate": {
+        "precision": 0.3349,
+        "recall": 0.699,
+        "f1": 0.4529,
+        "pr_auc": 0.3288,
+        "tp": 2842,
+        "fp": 5643,
+        "fn": 1224
+      },
+      "pr_auc_lift": 2.161
+    },
+    "Broadway | southbound (to Ashmont/Braintree)": {
+      "n": 13179,
+      "positives": 3966,
+      "base_rate": 0.3009,
+      "model": {
+        "precision": 0.4807,
+        "recall": 0.7693,
+        "f1": 0.5917,
+        "pr_auc": 0.6705,
+        "tp": 3051,
+        "fp": 3296,
+        "fn": 915
+      },
+      "since_last_rule": {
+        "precision": 0.5685,
+        "recall": 0.3923,
+        "f1": 0.4643,
+        "pr_auc": 0.5735,
+        "tp": 1556,
+        "fp": 1181,
+        "fn": 2410
+      },
+      "historical_rate": {
+        "precision": 0.3548,
+        "recall": 0.7426,
+        "f1": 0.4802,
+        "pr_auc": 0.3568,
+        "tp": 2945,
+        "fp": 5355,
+        "fn": 1021
+      },
+      "pr_auc_lift": 2.228
+    },
+    "Central | northbound (to Alewife)": {
+      "n": 13431,
+      "positives": 4275,
+      "base_rate": 0.3183,
+      "model": {
+        "precision": 0.4654,
+        "recall": 0.7233,
+        "f1": 0.5664,
+        "pr_auc": 0.649,
+        "tp": 3092,
+        "fp": 3552,
+        "fn": 1183
+      },
+      "since_last_rule": {
+        "precision": 0.5895,
+        "recall": 0.3876,
+        "f1": 0.4677,
+        "pr_auc": 0.5861,
+        "tp": 1657,
+        "fp": 1154,
+        "fn": 2618
+      },
+      "historical_rate": {
+        "precision": 0.3625,
+        "recall": 0.706,
+        "f1": 0.479,
+        "pr_auc": 0.3595,
+        "tp": 3018,
+        "fp": 5307,
+        "fn": 1257
+      },
+      "pr_auc_lift": 2.039
+    },
+    "Central | southbound (to Ashmont/Braintree)": {
+      "n": 13651,
+      "positives": 2726,
+      "base_rate": 0.1997,
+      "model": {
+        "precision": 0.437,
+        "recall": 0.6119,
+        "f1": 0.5099,
+        "pr_auc": 0.5937,
+        "tp": 1668,
+        "fp": 2149,
+        "fn": 1058
+      },
+      "since_last_rule": {
+        "precision": 0.4557,
+        "recall": 0.383,
+        "f1": 0.4162,
+        "pr_auc": 0.4822,
+        "tp": 1044,
+        "fp": 1247,
+        "fn": 1682
+      },
+      "historical_rate": {
+        "precision": 0.2436,
+        "recall": 0.7395,
+        "f1": 0.3665,
+        "pr_auc": 0.2421,
+        "tp": 2016,
+        "fp": 6260,
+        "fn": 710
+      },
+      "pr_auc_lift": 2.973
+    },
+    "Charles/MGH | northbound (to Alewife)": {
+      "n": 13398,
+      "positives": 4075,
+      "base_rate": 0.3041,
+      "model": {
+        "precision": 0.4519,
+        "recall": 0.7188,
+        "f1": 0.5549,
+        "pr_auc": 0.6326,
+        "tp": 2929,
+        "fp": 3552,
+        "fn": 1146
+      },
+      "since_last_rule": {
+        "precision": 0.5517,
+        "recall": 0.3757,
+        "f1": 0.447,
+        "pr_auc": 0.5607,
+        "tp": 1531,
+        "fp": 1244,
+        "fn": 2544
+      },
+      "historical_rate": {
+        "precision": 0.3456,
+        "recall": 0.7031,
+        "f1": 0.4634,
+        "pr_auc": 0.3405,
+        "tp": 2865,
+        "fp": 5426,
+        "fn": 1210
+      },
+      "pr_auc_lift": 2.08
+    },
+    "Charles/MGH | southbound (to Ashmont/Braintree)": {
+      "n": 13455,
+      "positives": 3124,
+      "base_rate": 0.2322,
+      "model": {
+        "precision": 0.4452,
+        "recall": 0.6549,
+        "f1": 0.5301,
+        "pr_auc": 0.6153,
+        "tp": 2046,
+        "fp": 2550,
+        "fn": 1078
+      },
+      "since_last_rule": {
+        "precision": 0.4896,
+        "recall": 0.3992,
+        "f1": 0.4398,
+        "pr_auc": 0.5168,
+        "tp": 1247,
+        "fp": 1300,
+        "fn": 1877
+      },
+      "historical_rate": {
+        "precision": 0.2795,
+        "recall": 0.7404,
+        "f1": 0.4058,
+        "pr_auc": 0.2788,
+        "tp": 2313,
+        "fp": 5963,
+        "fn": 811
+      },
+      "pr_auc_lift": 2.65
+    },
+    "Davis | northbound (to Alewife)": {
+      "n": 13662,
+      "positives": 4436,
+      "base_rate": 0.3247,
+      "model": {
+        "precision": 0.4772,
+        "recall": 0.7502,
+        "f1": 0.5833,
+        "pr_auc": 0.6601,
+        "tp": 3328,
+        "fp": 3646,
+        "fn": 1108
+      },
+      "since_last_rule": {
+        "precision": 0.5833,
+        "recall": 0.3882,
+        "f1": 0.4662,
+        "pr_auc": 0.5889,
+        "tp": 1722,
+        "fp": 1230,
+        "fn": 2714
+      },
+      "historical_rate": {
+        "precision": 0.3651,
+        "recall": 0.7085,
+        "f1": 0.4819,
+        "pr_auc": 0.3596,
+        "tp": 3143,
+        "fp": 5466,
+        "fn": 1293
+      },
+      "pr_auc_lift": 2.033
+    },
+    "Davis | southbound (to Ashmont/Braintree)": {
+      "n": 13667,
+      "positives": 2346,
+      "base_rate": 0.1717,
+      "model": {
+        "precision": 0.4062,
+        "recall": 0.5324,
+        "f1": 0.4608,
+        "pr_auc": 0.5373,
+        "tp": 1249,
+        "fp": 1826,
+        "fn": 1097
+      },
+      "since_last_rule": {
+        "precision": 0.4045,
+        "recall": 0.3636,
+        "f1": 0.3829,
+        "pr_auc": 0.448,
+        "tp": 853,
+        "fp": 1256,
+        "fn": 1493
+      },
+      "historical_rate": {
+        "precision": 0.1942,
+        "recall": 0.685,
+        "f1": 0.3026,
+        "pr_auc": 0.1925,
+        "tp": 1607,
+        "fp": 6668,
+        "fn": 739
+      },
+      "pr_auc_lift": 3.129
+    },
+    "Downtown Crossing | northbound (to Alewife)": {
+      "n": 13788,
+      "positives": 3897,
+      "base_rate": 0.2826,
+      "model": {
+        "precision": 0.4399,
+        "recall": 0.6939,
+        "f1": 0.5384,
+        "pr_auc": 0.6121,
+        "tp": 2704,
+        "fp": 3443,
+        "fn": 1193
+      },
+      "since_last_rule": {
+        "precision": 0.5423,
+        "recall": 0.3716,
+        "f1": 0.441,
+        "pr_auc": 0.544,
+        "tp": 1448,
+        "fp": 1222,
+        "fn": 2449
+      },
+      "historical_rate": {
+        "precision": 0.3222,
+        "recall": 0.707,
+        "f1": 0.4427,
+        "pr_auc": 0.3211,
+        "tp": 2755,
+        "fp": 5795,
+        "fn": 1142
+      },
+      "pr_auc_lift": 2.166
+    },
+    "Downtown Crossing | southbound (to Ashmont/Braintree)": {
+      "n": 13789,
+      "positives": 3639,
+      "base_rate": 0.2639,
+      "model": {
+        "precision": 0.4639,
+        "recall": 0.7038,
+        "f1": 0.5592,
+        "pr_auc": 0.6422,
+        "tp": 2561,
+        "fp": 2960,
+        "fn": 1078
+      },
+      "since_last_rule": {
+        "precision": 0.5365,
+        "recall": 0.3894,
+        "f1": 0.4513,
+        "pr_auc": 0.5491,
+        "tp": 1417,
+        "fp": 1224,
+        "fn": 2222
+      },
+      "historical_rate": {
+        "precision": 0.315,
+        "recall": 0.74,
+        "f1": 0.4419,
+        "pr_auc": 0.3147,
+        "tp": 2693,
+        "fp": 5857,
+        "fn": 946
+      },
+      "pr_auc_lift": 2.433
+    },
+    "Fields Corner | northbound (to Alewife)": {
+      "n": 13601,
+      "positives": 982,
+      "base_rate": 0.0722,
+      "model": {
+        "precision": 0.6602,
+        "recall": 0.4511,
+        "f1": 0.536,
+        "pr_auc": 0.592,
+        "tp": 443,
+        "fp": 228,
+        "fn": 539
+      },
+      "since_last_rule": {
+        "precision": 0.3369,
+        "recall": 0.5173,
+        "f1": 0.408,
+        "pr_auc": 0.4937,
+        "tp": 508,
+        "fp": 1000,
+        "fn": 474
+      },
+      "historical_rate": {
+        "precision": 0.0919,
+        "recall": 0.7821,
+        "f1": 0.1644,
+        "pr_auc": 0.101,
+        "tp": 768,
+        "fp": 7592,
+        "fn": 214
+      },
+      "pr_auc_lift": 8.199
+    },
+    "Fields Corner | southbound (to Ashmont/Braintree)": {
+      "n": 13608,
+      "positives": 2049,
+      "base_rate": 0.1506,
+      "model": {
+        "precision": 0.6122,
+        "recall": 0.57,
+        "f1": 0.5903,
+        "pr_auc": 0.674,
+        "tp": 1168,
+        "fp": 740,
+        "fn": 881
+      },
+      "since_last_rule": {
+        "precision": 0.4403,
+        "recall": 0.5437,
+        "f1": 0.4866,
+        "pr_auc": 0.5714,
+        "tp": 1114,
+        "fp": 1416,
+        "fn": 935
+      },
+      "historical_rate": {
+        "precision": 0.1856,
+        "recall": 0.7877,
+        "f1": 0.3004,
+        "pr_auc": 0.2054,
+        "tp": 1614,
+        "fp": 7083,
+        "fn": 435
+      },
+      "pr_auc_lift": 4.475
+    },
+    "Harvard | northbound (to Alewife)": {
+      "n": 13424,
+      "positives": 4381,
+      "base_rate": 0.3264,
+      "model": {
+        "precision": 0.4632,
+        "recall": 0.753,
+        "f1": 0.5736,
+        "pr_auc": 0.6474,
+        "tp": 3299,
+        "fp": 3823,
+        "fn": 1082
+      },
+      "since_last_rule": {
+        "precision": 0.6018,
+        "recall": 0.3908,
+        "f1": 0.4738,
+        "pr_auc": 0.5961,
+        "tp": 1712,
+        "fp": 1133,
+        "fn": 2669
+      },
+      "historical_rate": {
+        "precision": 0.368,
+        "recall": 0.6998,
+        "f1": 0.4824,
+        "pr_auc": 0.3631,
+        "tp": 3066,
+        "fp": 5265,
+        "fn": 1315
+      },
+      "pr_auc_lift": 1.983
+    },
+    "Harvard | southbound (to Ashmont/Braintree)": {
+      "n": 13661,
+      "positives": 2595,
+      "base_rate": 0.19,
+      "model": {
+        "precision": 0.4366,
+        "recall": 0.6139,
+        "f1": 0.5102,
+        "pr_auc": 0.5892,
+        "tp": 1593,
+        "fp": 2056,
+        "fn": 1002
+      },
+      "since_last_rule": {
+        "precision": 0.437,
+        "recall": 0.4328,
+        "f1": 0.4348,
+        "pr_auc": 0.4919,
+        "tp": 1123,
+        "fp": 1447,
+        "fn": 1472
+      },
+      "historical_rate": {
+        "precision": 0.2301,
+        "recall": 0.7337,
+        "f1": 0.3503,
+        "pr_auc": 0.2282,
+        "tp": 1904,
+        "fp": 6372,
+        "fn": 691
+      },
+      "pr_auc_lift": 3.101
+    },
+    "JFK/UMass | northbound (to Alewife)": {
+      "n": 13444,
+      "positives": 3964,
+      "base_rate": 0.2949,
+      "model": {
+        "precision": 0.4547,
+        "recall": 0.7682,
+        "f1": 0.5712,
+        "pr_auc": 0.642,
+        "tp": 3045,
+        "fp": 3652,
+        "fn": 919
+      },
+      "since_last_rule": {
+        "precision": 0.5573,
+        "recall": 0.384,
+        "f1": 0.4547,
+        "pr_auc": 0.5609,
+        "tp": 1522,
+        "fp": 1209,
+        "fn": 2442
+      },
+      "historical_rate": {
+        "precision": 0.3439,
+        "recall": 0.7192,
+        "f1": 0.4654,
+        "pr_auc": 0.344,
+        "tp": 2851,
+        "fp": 5438,
+        "fn": 1113
+      },
+      "pr_auc_lift": 2.177
+    },
+    "JFK/UMass | southbound (to Ashmont/Braintree)": {
+      "n": 13437,
+      "positives": 5007,
+      "base_rate": 0.3726,
+      "model": {
+        "precision": 0.5064,
+        "recall": 0.8973,
+        "f1": 0.6475,
+        "pr_auc": 0.7352,
+        "tp": 4493,
+        "fp": 4379,
+        "fn": 514
+      },
+      "since_last_rule": {
+        "precision": 0.6517,
+        "recall": 0.399,
+        "f1": 0.495,
+        "pr_auc": 0.6402,
+        "tp": 1998,
+        "fp": 1068,
+        "fn": 3009
+      },
+      "historical_rate": {
+        "precision": 0.4226,
+        "recall": 0.7106,
+        "f1": 0.53,
+        "pr_auc": 0.4237,
+        "tp": 3558,
+        "fp": 4861,
+        "fn": 1449
+      },
+      "pr_auc_lift": 1.973
+    },
+    "Kendall/MIT | northbound (to Alewife)": {
+      "n": 13402,
+      "positives": 4191,
+      "base_rate": 0.3127,
+      "model": {
+        "precision": 0.4535,
+        "recall": 0.7251,
+        "f1": 0.558,
+        "pr_auc": 0.6402,
+        "tp": 3039,
+        "fp": 3662,
+        "fn": 1152
+      },
+      "since_last_rule": {
+        "precision": 0.565,
+        "recall": 0.3713,
+        "f1": 0.4481,
+        "pr_auc": 0.57,
+        "tp": 1556,
+        "fp": 1198,
+        "fn": 2635
+      },
+      "historical_rate": {
+        "precision": 0.3576,
+        "recall": 0.7077,
+        "f1": 0.4751,
+        "pr_auc": 0.3543,
+        "tp": 2966,
+        "fp": 5329,
+        "fn": 1225
+      },
+      "pr_auc_lift": 2.047
+    },
+    "Kendall/MIT | southbound (to Ashmont/Braintree)": {
+      "n": 13620,
+      "positives": 2922,
+      "base_rate": 0.2145,
+      "model": {
+        "precision": 0.4435,
+        "recall": 0.6229,
+        "f1": 0.5181,
+        "pr_auc": 0.6009,
+        "tp": 1820,
+        "fp": 2284,
+        "fn": 1102
+      },
+      "since_last_rule": {
+        "precision": 0.4639,
+        "recall": 0.3761,
+        "f1": 0.4154,
+        "pr_auc": 0.4901,
+        "tp": 1099,
+        "fp": 1270,
+        "fn": 1823
+      },
+      "historical_rate": {
+        "precision": 0.26,
+        "recall": 0.7365,
+        "f1": 0.3844,
+        "pr_auc": 0.2589,
+        "tp": 2152,
+        "fp": 6124,
+        "fn": 770
+      },
+      "pr_auc_lift": 2.801
+    },
+    "North Quincy | northbound (to Alewife)": {
+      "n": 13365,
+      "positives": 994,
+      "base_rate": 0.0744,
+      "model": {
+        "precision": 0.7224,
+        "recall": 0.4608,
+        "f1": 0.5627,
+        "pr_auc": 0.6141,
+        "tp": 458,
+        "fp": 176,
+        "fn": 536
+      },
+      "since_last_rule": {
+        "precision": 0.3444,
+        "recall": 0.5543,
+        "f1": 0.4248,
+        "pr_auc": 0.5235,
+        "tp": 551,
+        "fp": 1049,
+        "fn": 443
+      },
+      "historical_rate": {
+        "precision": 0.0967,
+        "recall": 0.7887,
+        "f1": 0.1723,
+        "pr_auc": 0.1021,
+        "tp": 784,
+        "fp": 7322,
+        "fn": 210
+      },
+      "pr_auc_lift": 8.254
+    },
+    "North Quincy | southbound (to Ashmont/Braintree)": {
+      "n": 13427,
+      "positives": 2124,
+      "base_rate": 0.1582,
+      "model": {
+        "precision": 0.6141,
+        "recall": 0.5866,
+        "f1": 0.6,
+        "pr_auc": 0.6917,
+        "tp": 1246,
+        "fp": 783,
+        "fn": 878
+      },
+      "since_last_rule": {
+        "precision": 0.4738,
+        "recall": 0.5405,
+        "f1": 0.5049,
+        "pr_auc": 0.5935,
+        "tp": 1148,
+        "fp": 1275,
+        "fn": 976
+      },
+      "historical_rate": {
+        "precision": 0.194,
+        "recall": 0.7731,
+        "f1": 0.3102,
+        "pr_auc": 0.2042,
+        "tp": 1642,
+        "fp": 6820,
+        "fn": 482
+      },
+      "pr_auc_lift": 4.372
+    },
+    "Park Street | northbound (to Alewife)": {
+      "n": 13396,
+      "positives": 3822,
+      "base_rate": 0.2853,
+      "model": {
+        "precision": 0.4344,
+        "recall": 0.697,
+        "f1": 0.5353,
+        "pr_auc": 0.6023,
+        "tp": 2664,
+        "fp": 3468,
+        "fn": 1158
+      },
+      "since_last_rule": {
+        "precision": 0.5299,
+        "recall": 0.3666,
+        "f1": 0.4333,
+        "pr_auc": 0.5341,
+        "tp": 1401,
+        "fp": 1243,
+        "fn": 2421
+      },
+      "historical_rate": {
+        "precision": 0.3267,
+        "recall": 0.7085,
+        "f1": 0.4472,
+        "pr_auc": 0.324,
+        "tp": 2708,
+        "fp": 5580,
+        "fn": 1114
+      },
+      "pr_auc_lift": 2.111
+    },
+    "Park Street | southbound (to Ashmont/Braintree)": {
+      "n": 13759,
+      "positives": 2586,
+      "base_rate": 0.1879,
+      "model": {
+        "precision": 0.306,
+        "recall": 0.7421,
+        "f1": 0.4333,
+        "pr_auc": 0.5163,
+        "tp": 1919,
+        "fp": 4353,
+        "fn": 667
+      },
+      "since_last_rule": {
+        "precision": 0.4409,
+        "recall": 0.4575,
+        "f1": 0.449,
+        "pr_auc": 0.5029,
+        "tp": 1183,
+        "fp": 1500,
+        "fn": 1403
+      },
+      "historical_rate": {
+        "precision": 0.2212,
+        "recall": 0.7297,
+        "f1": 0.3394,
+        "pr_auc": 0.2176,
+        "tp": 1887,
+        "fp": 6645,
+        "fn": 699
+      },
+      "pr_auc_lift": 2.748,
+      "excluding_dq_flagged_days": {
+        "n": 9469,
+        "positives": 2528,
+        "base_rate": 0.267,
+        "model": {
+          "precision": 0.4721,
+          "recall": 0.7433,
+          "f1": 0.5774,
+          "pr_auc": 0.699,
+          "tp": 1879,
+          "fp": 2101,
+          "fn": 649
+        },
+        "since_last_rule": {
+          "precision": 0.595,
+          "recall": 0.4608,
+          "f1": 0.5194,
+          "pr_auc": 0.6198,
+          "tp": 1165,
+          "fp": 793,
+          "fn": 1363
+        },
+        "historical_rate": {
+          "precision": 0.3134,
+          "recall": 0.7302,
+          "f1": 0.4386,
+          "pr_auc": 0.3079,
+          "tp": 1846,
+          "fp": 4044,
+          "fn": 682
+        }
+      }
+    },
+    "Porter | northbound (to Alewife)": {
+      "n": 13629,
+      "positives": 4289,
+      "base_rate": 0.3147,
+      "model": {
+        "precision": 0.4652,
+        "recall": 0.7389,
+        "f1": 0.5709,
+        "pr_auc": 0.649,
+        "tp": 3169,
+        "fp": 3643,
+        "fn": 1120
+      },
+      "since_last_rule": {
+        "precision": 0.5824,
+        "recall": 0.3824,
+        "f1": 0.4616,
+        "pr_auc": 0.5821,
+        "tp": 1640,
+        "fp": 1176,
+        "fn": 2649
+      },
+      "historical_rate": {
+        "precision": 0.3473,
+        "recall": 0.6943,
+        "f1": 0.463,
+        "pr_auc": 0.334,
+        "tp": 2978,
+        "fp": 5597,
+        "fn": 1311
+      },
+      "pr_auc_lift": 2.062
+    },
+    "Porter | southbound (to Ashmont/Braintree)": {
+      "n": 13667,
+      "positives": 2308,
+      "base_rate": 0.1689,
+      "model": {
+        "precision": 0.4413,
+        "recall": 0.5763,
+        "f1": 0.4998,
+        "pr_auc": 0.5811,
+        "tp": 1330,
+        "fp": 1684,
+        "fn": 978
+      },
+      "since_last_rule": {
+        "precision": 0.4242,
+        "recall": 0.4255,
+        "f1": 0.4248,
+        "pr_auc": 0.4852,
+        "tp": 982,
+        "fp": 1333,
+        "fn": 1326
+      },
+      "historical_rate": {
+        "precision": 0.2029,
+        "recall": 0.7275,
+        "f1": 0.3173,
+        "pr_auc": 0.2014,
+        "tp": 1679,
+        "fp": 6597,
+        "fn": 629
+      },
+      "pr_auc_lift": 3.44
+    },
+    "Quincy Adams | northbound (to Alewife)": {
+      "n": 13729,
+      "positives": 922,
+      "base_rate": 0.0672,
+      "model": {
+        "precision": 0.7121,
+        "recall": 0.4642,
+        "f1": 0.562,
+        "pr_auc": 0.6089,
+        "tp": 428,
+        "fp": 173,
+        "fn": 494
+      },
+      "since_last_rule": {
+        "precision": 0.3473,
+        "recall": 0.5586,
+        "f1": 0.4283,
+        "pr_auc": 0.5098,
+        "tp": 515,
+        "fp": 968,
+        "fn": 407
+      },
+      "historical_rate": {
+        "precision": 0.0858,
+        "recall": 0.7668,
+        "f1": 0.1543,
+        "pr_auc": 0.0933,
+        "tp": 707,
+        "fp": 7537,
+        "fn": 215
+      },
+      "pr_auc_lift": 9.061,
+      "excluding_dq_flagged_days": {
+        "n": 13688,
+        "positives": 907,
+        "base_rate": 0.0663,
+        "model": {
+          "precision": 0.714,
+          "recall": 0.4653,
+          "f1": 0.5634,
+          "pr_auc": 0.6127,
+          "tp": 422,
+          "fp": 169,
+          "fn": 485
+        },
+        "since_last_rule": {
+          "precision": 0.3451,
+          "recall": 0.559,
+          "f1": 0.4268,
+          "pr_auc": 0.5146,
+          "tp": 507,
+          "fp": 962,
+          "fn": 400
+        },
+        "historical_rate": {
+          "precision": 0.0856,
+          "recall": 0.7773,
+          "f1": 0.1543,
+          "pr_auc": 0.0936,
+          "tp": 705,
+          "fp": 7529,
+          "fn": 202
+        }
+      }
+    },
+    "Quincy Adams | southbound (to Ashmont/Braintree)": {
+      "n": 13696,
+      "positives": 2320,
+      "base_rate": 0.1694,
+      "model": {
+        "precision": 0.5867,
+        "recall": 0.5759,
+        "f1": 0.5812,
+        "pr_auc": 0.6705,
+        "tp": 1336,
+        "fp": 941,
+        "fn": 984
+      },
+      "since_last_rule": {
+        "precision": 0.4584,
+        "recall": 0.5315,
+        "f1": 0.4922,
+        "pr_auc": 0.5648,
+        "tp": 1233,
+        "fp": 1457,
+        "fn": 1087
+      },
+      "historical_rate": {
+        "precision": 0.2043,
+        "recall": 0.7737,
+        "f1": 0.3232,
+        "pr_auc": 0.2108,
+        "tp": 1795,
+        "fp": 6991,
+        "fn": 525
+      },
+      "pr_auc_lift": 3.958
+    },
+    "Quincy Center | northbound (to Alewife)": {
+      "n": 13494,
+      "positives": 932,
+      "base_rate": 0.0691,
+      "model": {
+        "precision": 0.7379,
+        "recall": 0.4925,
+        "f1": 0.5907,
+        "pr_auc": 0.6429,
+        "tp": 459,
+        "fp": 163,
+        "fn": 473
+      },
+      "since_last_rule": {
+        "precision": 0.3577,
+        "recall": 0.5676,
+        "f1": 0.4388,
+        "pr_auc": 0.5433,
+        "tp": 529,
+        "fp": 950,
+        "fn": 403
+      },
+      "historical_rate": {
+        "precision": 0.089,
+        "recall": 0.779,
+        "f1": 0.1598,
+        "pr_auc": 0.0971,
+        "tp": 726,
+        "fp": 7427,
+        "fn": 206
+      },
+      "pr_auc_lift": 9.304
+    },
+    "Quincy Center | southbound (to Ashmont/Braintree)": {
+      "n": 13642,
+      "positives": 2372,
+      "base_rate": 0.1739,
+      "model": {
+        "precision": 0.6035,
+        "recall": 0.5898,
+        "f1": 0.5966,
+        "pr_auc": 0.6886,
+        "tp": 1399,
+        "fp": 919,
+        "fn": 973
+      },
+      "since_last_rule": {
+        "precision": 0.4799,
+        "recall": 0.5472,
+        "f1": 0.5113,
+        "pr_auc": 0.5956,
+        "tp": 1298,
+        "fp": 1407,
+        "fn": 1074
+      },
+      "historical_rate": {
+        "precision": 0.2065,
+        "recall": 0.7605,
+        "f1": 0.3248,
+        "pr_auc": 0.2129,
+        "tp": 1804,
+        "fp": 6934,
+        "fn": 568
+      },
+      "pr_auc_lift": 3.96
+    },
+    "Savin Hill | northbound (to Alewife)": {
+      "n": 13598,
+      "positives": 1039,
+      "base_rate": 0.0764,
+      "model": {
+        "precision": 0.6732,
+        "recall": 0.462,
+        "f1": 0.5479,
+        "pr_auc": 0.5945,
+        "tp": 480,
+        "fp": 233,
+        "fn": 559
+      },
+      "since_last_rule": {
+        "precision": 0.364,
+        "recall": 0.5409,
+        "f1": 0.4352,
+        "pr_auc": 0.5053,
+        "tp": 562,
+        "fp": 982,
+        "fn": 477
+      },
+      "historical_rate": {
+        "precision": 0.0961,
+        "recall": 0.7729,
+        "f1": 0.1709,
+        "pr_auc": 0.1056,
+        "tp": 803,
+        "fp": 7556,
+        "fn": 236
+      },
+      "pr_auc_lift": 7.781
+    },
+    "Savin Hill | southbound (to Ashmont/Braintree)": {
+      "n": 13357,
+      "positives": 1897,
+      "base_rate": 0.142,
+      "model": {
+        "precision": 0.6157,
+        "recall": 0.5525,
+        "f1": 0.5824,
+        "pr_auc": 0.6623,
+        "tp": 1048,
+        "fp": 654,
+        "fn": 849
+      },
+      "since_last_rule": {
+        "precision": 0.4283,
+        "recall": 0.5509,
+        "f1": 0.4819,
+        "pr_auc": 0.5723,
+        "tp": 1045,
+        "fp": 1395,
+        "fn": 852
+      },
+      "historical_rate": {
+        "precision": 0.1773,
+        "recall": 0.786,
+        "f1": 0.2893,
+        "pr_auc": 0.1871,
+        "tp": 1491,
+        "fp": 6920,
+        "fn": 406
+      },
+      "pr_auc_lift": 4.664
+    },
+    "Shawmut | northbound (to Alewife)": {
+      "n": 13604,
+      "positives": 1012,
+      "base_rate": 0.0744,
+      "model": {
+        "precision": 0.6918,
+        "recall": 0.4259,
+        "f1": 0.5272,
+        "pr_auc": 0.5871,
+        "tp": 431,
+        "fp": 192,
+        "fn": 581
+      },
+      "since_last_rule": {
+        "precision": 0.3471,
+        "recall": 0.5158,
+        "f1": 0.4149,
+        "pr_auc": 0.4853,
+        "tp": 522,
+        "fp": 982,
+        "fn": 490
+      },
+      "historical_rate": {
+        "precision": 0.0941,
+        "recall": 0.7777,
+        "f1": 0.1679,
+        "pr_auc": 0.1043,
+        "tp": 787,
+        "fp": 7574,
+        "fn": 225
+      },
+      "pr_auc_lift": 7.891
+    },
+    "Shawmut | southbound (to Ashmont/Braintree)": {
+      "n": 13604,
+      "positives": 2115,
+      "base_rate": 0.1555,
+      "model": {
+        "precision": 0.6126,
+        "recall": 0.5674,
+        "f1": 0.5891,
+        "pr_auc": 0.6622,
+        "tp": 1200,
+        "fp": 759,
+        "fn": 915
+      },
+      "since_last_rule": {
+        "precision": 0.4314,
+        "recall": 0.54,
+        "f1": 0.4796,
+        "pr_auc": 0.5578,
+        "tp": 1142,
+        "fp": 1505,
+        "fn": 973
+      },
+      "historical_rate": {
+        "precision": 0.1914,
+        "recall": 0.7872,
+        "f1": 0.308,
+        "pr_auc": 0.2089,
+        "tp": 1665,
+        "fp": 7032,
+        "fn": 450
+      },
+      "pr_auc_lift": 4.259
+    },
+    "South Station | northbound (to Alewife)": {
+      "n": 13779,
+      "positives": 3855,
+      "base_rate": 0.2798,
+      "model": {
+        "precision": 0.4251,
+        "recall": 0.6988,
+        "f1": 0.5286,
+        "pr_auc": 0.5968,
+        "tp": 2694,
+        "fp": 3643,
+        "fn": 1161
+      },
+      "since_last_rule": {
+        "precision": 0.5242,
+        "recall": 0.3681,
+        "f1": 0.4325,
+        "pr_auc": 0.5296,
+        "tp": 1419,
+        "fp": 1288,
+        "fn": 2436
+      },
+      "historical_rate": {
+        "precision": 0.3168,
+        "recall": 0.7019,
+        "f1": 0.4366,
+        "pr_auc": 0.3122,
+        "tp": 2706,
+        "fp": 5835,
+        "fn": 1149
+      },
+      "pr_auc_lift": 2.133
+    },
+    "South Station | southbound (to Ashmont/Braintree)": {
+      "n": 13789,
+      "positives": 3830,
+      "base_rate": 0.2778,
+      "model": {
+        "precision": 0.4919,
+        "recall": 0.7037,
+        "f1": 0.579,
+        "pr_auc": 0.6564,
+        "tp": 2695,
+        "fp": 2784,
+        "fn": 1135
+      },
+      "since_last_rule": {
+        "precision": 0.5553,
+        "recall": 0.3906,
+        "f1": 0.4586,
+        "pr_auc": 0.5579,
+        "tp": 1496,
+        "fp": 1198,
+        "fn": 2334
+      },
+      "historical_rate": {
+        "precision": 0.3335,
+        "recall": 0.7444,
+        "f1": 0.4606,
+        "pr_auc": 0.3341,
+        "tp": 2851,
+        "fp": 5699,
+        "fn": 979
+      },
+      "pr_auc_lift": 2.363
+    },
+    "Wollaston | northbound (to Alewife)": {
+      "n": 13488,
+      "positives": 934,
+      "base_rate": 0.0692,
+      "model": {
+        "precision": 0.7365,
+        "recall": 0.4668,
+        "f1": 0.5714,
+        "pr_auc": 0.623,
+        "tp": 436,
+        "fp": 156,
+        "fn": 498
+      },
+      "since_last_rule": {
+        "precision": 0.3601,
+        "recall": 0.5621,
+        "f1": 0.439,
+        "pr_auc": 0.5316,
+        "tp": 525,
+        "fp": 933,
+        "fn": 409
+      },
+      "historical_rate": {
+        "precision": 0.0907,
+        "recall": 0.7912,
+        "f1": 0.1627,
+        "pr_auc": 0.0953,
+        "tp": 739,
+        "fp": 7412,
+        "fn": 195
+      },
+      "pr_auc_lift": 9.003
+    },
+    "Wollaston | southbound (to Ashmont/Braintree)": {
+      "n": 13413,
+      "positives": 2106,
+      "base_rate": 0.157,
+      "model": {
+        "precision": 0.5895,
+        "recall": 0.5788,
+        "f1": 0.5841,
+        "pr_auc": 0.6752,
+        "tp": 1219,
+        "fp": 849,
+        "fn": 887
+      },
+      "since_last_rule": {
+        "precision": 0.4518,
+        "recall": 0.5408,
+        "f1": 0.4923,
+        "pr_auc": 0.5816,
+        "tp": 1139,
+        "fp": 1382,
+        "fn": 967
+      },
+      "historical_rate": {
+        "precision": 0.1948,
+        "recall": 0.7835,
+        "f1": 0.312,
+        "pr_auc": 0.2043,
+        "tp": 1650,
+        "fp": 6821,
+        "fn": 456
+      },
+      "pr_auc_lift": 4.301
+    }
+  },
+  "station_direction_rank_by_model_pr_auc": {
+    "JFK/UMass | southbound (to Ashmont/Braintree)": 1,
+    "Andrew | southbound (to Ashmont/Braintree)": 2,
+    "North Quincy | southbound (to Ashmont/Braintree)": 3,
+    "Quincy Center | southbound (to Ashmont/Braintree)": 4,
+    "Wollaston | southbound (to Ashmont/Braintree)": 5,
+    "Fields Corner | southbound (to Ashmont/Braintree)": 6,
+    "Broadway | southbound (to Ashmont/Braintree)": 7,
+    "Quincy Adams | southbound (to Ashmont/Braintree)": 8,
+    "Savin Hill | southbound (to Ashmont/Braintree)": 9,
+    "Shawmut | southbound (to Ashmont/Braintree)": 10,
+    "Davis | northbound (to Alewife)": 11,
+    "South Station | southbound (to Ashmont/Braintree)": 12,
+    "Central | northbound (to Alewife)": 13,
+    "Porter | northbound (to Alewife)": 14,
+    "Harvard | northbound (to Alewife)": 15,
+    "Quincy Center | northbound (to Alewife)": 16,
+    "Downtown Crossing | southbound (to Ashmont/Braintree)": 17,
+    "JFK/UMass | northbound (to Alewife)": 18,
+    "Kendall/MIT | northbound (to Alewife)": 19,
+    "Braintree | northbound (to Alewife)": 20,
+    "Broadway | northbound (to Alewife)": 21,
+    "Charles/MGH | northbound (to Alewife)": 22,
+    "Wollaston | northbound (to Alewife)": 23,
+    "Charles/MGH | southbound (to Ashmont/Braintree)": 24,
+    "Andrew | northbound (to Alewife)": 25,
+    "North Quincy | northbound (to Alewife)": 26,
+    "Downtown Crossing | northbound (to Alewife)": 27,
+    "Quincy Adams | northbound (to Alewife)": 28,
+    "Park Street | northbound (to Alewife)": 29,
+    "Kendall/MIT | southbound (to Ashmont/Braintree)": 30,
+    "South Station | northbound (to Alewife)": 31,
+    "Savin Hill | northbound (to Alewife)": 32,
+    "Central | southbound (to Ashmont/Braintree)": 33,
+    "Fields Corner | northbound (to Alewife)": 34,
+    "Harvard | southbound (to Ashmont/Braintree)": 35,
+    "Shawmut | northbound (to Alewife)": 36,
+    "Ashmont | northbound (to Alewife)": 37,
+    "Porter | southbound (to Ashmont/Braintree)": 38,
+    "Alewife | southbound (to Ashmont/Braintree)": 39,
+    "Davis | southbound (to Ashmont/Braintree)": 40,
+    "Park Street | southbound (to Ashmont/Braintree)": 41
+  },
+  "failure_analysis": {
+    "by_time_band": {
+      "early 05:00-07:00": {
+        "n": 43326,
+        "positives": 5528,
+        "base_rate": 0.1276,
+        "model": {
+          "precision": 0.3666,
+          "recall": 0.6946,
+          "f1": 0.4799,
+          "pr_auc": 0.548,
+          "tp": 3840,
+          "fp": 6636,
+          "fn": 1688
+        },
+        "since_last_rule": {
+          "precision": 0.4126,
+          "recall": 0.3708,
+          "f1": 0.3906,
+          "pr_auc": 0.4254,
+          "tp": 2050,
+          "fp": 2919,
+          "fn": 3478
+        },
+        "historical_rate": {
+          "precision": 0.2203,
+          "recall": 0.6404,
+          "f1": 0.3278,
+          "pr_auc": 0.2109,
+          "tp": 3540,
+          "fp": 12529,
+          "fn": 1988
+        }
+      },
+      "AM peak 07:00-09:30": {
+        "n": 69976,
+        "positives": 14099,
+        "base_rate": 0.2015,
+        "model": {
+          "precision": 0.4275,
+          "recall": 0.7081,
+          "f1": 0.5331,
+          "pr_auc": 0.6193,
+          "tp": 9984,
+          "fp": 13373,
+          "fn": 4115
+        },
+        "since_last_rule": {
+          "precision": 0.4746,
+          "recall": 0.4146,
+          "f1": 0.4426,
+          "pr_auc": 0.5079,
+          "tp": 5845,
+          "fp": 6470,
+          "fn": 8254
+        },
+        "historical_rate": {
+          "precision": 0.2424,
+          "recall": 0.7959,
+          "f1": 0.3716,
+          "pr_auc": 0.2458,
+          "tp": 11221,
+          "fp": 35071,
+          "fn": 2878
+        }
+      },
+      "midday 09:30-16:00": {
+        "n": 182358,
+        "positives": 41194,
+        "base_rate": 0.2259,
+        "model": {
+          "precision": 0.4787,
+          "recall": 0.7028,
+          "f1": 0.5695,
+          "pr_auc": 0.649,
+          "tp": 28950,
+          "fp": 31520,
+          "fn": 12244
+        },
+        "since_last_rule": {
+          "precision": 0.501,
+          "recall": 0.4157,
+          "f1": 0.4544,
+          "pr_auc": 0.5273,
+          "tp": 17123,
+          "fp": 17052,
+          "fn": 24071
+        },
+        "historical_rate": {
+          "precision": 0.2602,
+          "recall": 0.7747,
+          "f1": 0.3895,
+          "pr_auc": 0.268,
+          "tp": 31912,
+          "fp": 90755,
+          "fn": 9282
+        }
+      },
+      "PM peak 16:00-18:30": {
+        "n": 70127,
+        "positives": 17980,
+        "base_rate": 0.2564,
+        "model": {
+          "precision": 0.5017,
+          "recall": 0.7171,
+          "f1": 0.5904,
+          "pr_auc": 0.678,
+          "tp": 12894,
+          "fp": 12808,
+          "fn": 5086
+        },
+        "since_last_rule": {
+          "precision": 0.5495,
+          "recall": 0.4368,
+          "f1": 0.4867,
+          "pr_auc": 0.5709,
+          "tp": 7853,
+          "fp": 6439,
+          "fn": 10127
+        },
+        "historical_rate": {
+          "precision": 0.2906,
+          "recall": 0.8751,
+          "f1": 0.4363,
+          "pr_auc": 0.3104,
+          "tp": 15734,
+          "fp": 38404,
+          "fn": 2246
+        }
+      },
+      "evening 18:30-21:00": {
+        "n": 69919,
+        "positives": 16629,
+        "base_rate": 0.2378,
+        "model": {
+          "precision": 0.4991,
+          "recall": 0.6936,
+          "f1": 0.5805,
+          "pr_auc": 0.6608,
+          "tp": 11534,
+          "fp": 11577,
+          "fn": 5095
+        },
+        "since_last_rule": {
+          "precision": 0.5278,
+          "recall": 0.432,
+          "f1": 0.4751,
+          "pr_auc": 0.5506,
+          "tp": 7184,
+          "fp": 6426,
+          "fn": 9445
+        },
+        "historical_rate": {
+          "precision": 0.2524,
+          "recall": 0.8502,
+          "f1": 0.3892,
+          "pr_auc": 0.2634,
+          "tp": 14138,
+          "fp": 41880,
+          "fn": 2491
+        }
+      },
+      "late 21:00-close": {
+        "n": 120156,
+        "positives": 19594,
+        "base_rate": 0.1631,
+        "model": {
+          "precision": 0.5032,
+          "recall": 0.5441,
+          "f1": 0.5229,
+          "pr_auc": 0.596,
+          "tp": 10662,
+          "fp": 10526,
+          "fn": 8932
+        },
+        "since_last_rule": {
+          "precision": 0.4347,
+          "recall": 0.4307,
+          "f1": 0.4327,
+          "pr_auc": 0.4877,
+          "tp": 8440,
+          "fp": 10976,
+          "fn": 11154
+        },
+        "historical_rate": {
+          "precision": 0.1539,
+          "recall": 0.3825,
+          "f1": 0.2195,
+          "pr_auc": 0.1493,
+          "tp": 7495,
+          "fp": 41195,
+          "fn": 12099
+        }
+      }
+    },
+    "by_day_type": {
+      "holiday": {
+        "n": 22437,
+        "positives": 4127,
+        "base_rate": 0.1839,
+        "model": {
+          "precision": 0.4907,
+          "recall": 0.5609,
+          "f1": 0.5235,
+          "pr_auc": 0.5888,
+          "tp": 2315,
+          "fp": 2403,
+          "fn": 1812
+        },
+        "since_last_rule": {
+          "precision": 0.4418,
+          "recall": 0.3894,
+          "f1": 0.414,
+          "pr_auc": 0.476,
+          "tp": 1607,
+          "fp": 2030,
+          "fn": 2520
+        },
+        "historical_rate": {
+          "precision": 0.1877,
+          "recall": 0.7642,
+          "f1": 0.3014,
+          "pr_auc": 0.1864,
+          "tp": 3154,
+          "fp": 13650,
+          "fn": 973
+        }
+      },
+      "weekday": {
+        "n": 377648,
+        "positives": 90993,
+        "base_rate": 0.2409,
+        "model": {
+          "precision": 0.4703,
+          "recall": 0.728,
+          "f1": 0.5714,
+          "pr_auc": 0.6555,
+          "tp": 66245,
+          "fp": 74614,
+          "fn": 24748
+        },
+        "since_last_rule": {
+          "precision": 0.5308,
+          "recall": 0.4233,
+          "f1": 0.471,
+          "pr_auc": 0.5507,
+          "tp": 38516,
+          "fp": 34051,
+          "fn": 52477
+        },
+        "historical_rate": {
+          "precision": 0.2616,
+          "recall": 0.8326,
+          "f1": 0.3981,
+          "pr_auc": 0.2683,
+          "tp": 75758,
+          "fp": 213870,
+          "fn": 15235
+        }
+      },
+      "weekend": {
+        "n": 155777,
+        "positives": 19904,
+        "base_rate": 0.1278,
+        "model": {
+          "precision": 0.4968,
+          "recall": 0.4674,
+          "f1": 0.4817,
+          "pr_auc": 0.5461,
+          "tp": 9304,
+          "fp": 9423,
+          "fn": 10600
+        },
+        "since_last_rule": {
+          "precision": 0.3709,
+          "recall": 0.4206,
+          "f1": 0.3942,
+          "pr_auc": 0.4402,
+          "tp": 8372,
+          "fp": 14201,
+          "fn": 11532
+        },
+        "historical_rate": {
+          "precision": 0.137,
+          "recall": 0.2576,
+          "f1": 0.1788,
+          "pr_auc": 0.1332,
+          "tp": 5128,
+          "fp": 32314,
+          "fn": 14776
+        }
+      }
+    },
+    "by_daily_snowfall": {
+      "2.5-10.0 cm": {
+        "n": 14702,
+        "positives": 4580,
+        "base_rate": 0.3115,
+        "model": {
+          "precision": 0.5852,
+          "recall": 0.7742,
+          "f1": 0.6666,
+          "pr_auc": 0.785,
+          "tp": 3546,
+          "fp": 2513,
+          "fn": 1034
+        },
+        "since_last_rule": {
+          "precision": 0.6407,
+          "recall": 0.5046,
+          "f1": 0.5646,
+          "pr_auc": 0.6728,
+          "tp": 2311,
+          "fp": 1296,
+          "fn": 2269
+        },
+        "historical_rate": {
+          "precision": 0.3747,
+          "recall": 0.638,
+          "f1": 0.4721,
+          "pr_auc": 0.3565,
+          "tp": 2922,
+          "fp": 4876,
+          "fn": 1658
+        }
+      },
+      "<2.5 cm": {
+        "n": 48866,
+        "positives": 12019,
+        "base_rate": 0.246,
+        "model": {
+          "precision": 0.495,
+          "recall": 0.708,
+          "f1": 0.5826,
+          "pr_auc": 0.669,
+          "tp": 8509,
+          "fp": 8681,
+          "fn": 3510
+        },
+        "since_last_rule": {
+          "precision": 0.5312,
+          "recall": 0.4239,
+          "f1": 0.4715,
+          "pr_auc": 0.5516,
+          "tp": 5095,
+          "fp": 4497,
+          "fn": 6924
+        },
+        "historical_rate": {
+          "precision": 0.2884,
+          "recall": 0.7609,
+          "f1": 0.4183,
+          "pr_auc": 0.2836,
+          "tp": 9145,
+          "fp": 22565,
+          "fn": 2874
+        }
+      },
+      ">=10.0 cm": {
+        "n": 3135,
+        "positives": 1807,
+        "base_rate": 0.5764,
+        "model": {
+          "precision": 0.7471,
+          "recall": 0.917,
+          "f1": 0.8234,
+          "pr_auc": 0.9191,
+          "tp": 1657,
+          "fp": 561,
+          "fn": 150
+        },
+        "since_last_rule": {
+          "precision": 0.8416,
+          "recall": 0.6497,
+          "f1": 0.7333,
+          "pr_auc": 0.8777,
+          "tp": 1174,
+          "fp": 221,
+          "fn": 633
+        },
+        "historical_rate": {
+          "precision": 0.7126,
+          "recall": 0.6381,
+          "f1": 0.6733,
+          "pr_auc": 0.7214,
+          "tp": 1153,
+          "fp": 465,
+          "fn": 654
+        }
+      },
+      "no snow": {
+        "n": 489159,
+        "positives": 96618,
+        "base_rate": 0.1975,
+        "model": {
+          "precision": 0.4621,
+          "recall": 0.664,
+          "f1": 0.5449,
+          "pr_auc": 0.6177,
+          "tp": 64152,
+          "fp": 74685,
+          "fn": 32466
+        },
+        "since_last_rule": {
+          "precision": 0.4741,
+          "recall": 0.4131,
+          "f1": 0.4415,
+          "pr_auc": 0.504,
+          "tp": 39915,
+          "fp": 44268,
+          "fn": 56703
+        },
+        "historical_rate": {
+          "precision": 0.2339,
+          "recall": 0.733,
+          "f1": 0.3547,
+          "pr_auc": 0.2371,
+          "tp": 70820,
+          "fp": 231928,
+          "fn": 25798
+        }
+      }
+    },
+    "days_per_snow_class": {
+      "2.5-10.0 cm": 9,
+      "<2.5 cm": 31,
+      ">=10.0 cm": 2,
+      "no snow": 308
+    },
+    "by_hourly_rain": {
+      ">=2.5 mm/h": {
+        "n": 7948,
+        "positives": 1883,
+        "base_rate": 0.2369,
+        "model": {
+          "precision": 0.5126,
+          "recall": 0.692,
+          "f1": 0.5889,
+          "pr_auc": 0.6901,
+          "tp": 1303,
+          "fp": 1239,
+          "fn": 580
+        },
+        "since_last_rule": {
+          "precision": 0.5356,
+          "recall": 0.4551,
+          "f1": 0.4921,
+          "pr_auc": 0.5807,
+          "tp": 857,
+          "fp": 743,
+          "fn": 1026
+        },
+        "historical_rate": {
+          "precision": 0.2686,
+          "recall": 0.6537,
+          "f1": 0.3808,
+          "pr_auc": 0.2651,
+          "tp": 1231,
+          "fp": 3352,
+          "fn": 652
+        }
+      },
+      "less": {
+        "n": 547831,
+        "positives": 113126,
+        "base_rate": 0.2065,
+        "model": {
+          "precision": 0.4733,
+          "recall": 0.6767,
+          "f1": 0.557,
+          "pr_auc": 0.6355,
+          "tp": 76556,
+          "fp": 85196,
+          "fn": 36570
+        },
+        "since_last_rule": {
+          "precision": 0.4903,
+          "recall": 0.4211,
+          "f1": 0.453,
+          "pr_auc": 0.5198,
+          "tp": 47635,
+          "fp": 49528,
+          "fn": 65491
+        },
+        "historical_rate": {
+          "precision": 0.2441,
+          "recall": 0.7319,
+          "f1": 0.3661,
+          "pr_auc": 0.2457,
+          "tp": 82794,
+          "fp": 256414,
+          "fn": 30332
+        }
+      },
+      "weather missing": {
+        "n": 83,
+        "positives": 15,
+        "base_rate": 0.1807,
+        "model": {
+          "precision": 0.5,
+          "recall": 0.3333,
+          "f1": 0.4,
+          "pr_auc": 0.4517,
+          "tp": 5,
+          "fp": 5,
+          "fn": 10
+        },
+        "since_last_rule": {
+          "precision": 0.2143,
+          "recall": 0.2,
+          "f1": 0.2069,
+          "pr_auc": 0.2455,
+          "tp": 3,
+          "fp": 11,
+          "fn": 12
+        },
+        "historical_rate": {
+          "precision": 0.1807,
+          "recall": 1.0,
+          "f1": 0.3061,
+          "pr_auc": 0.1977,
+          "tp": 15,
+          "fp": 68,
+          "fn": 0
+        }
+      }
+    },
+    "by_temperature": {
+      "<=-10.0 C": {
+        "n": 16719,
+        "positives": 6168,
+        "base_rate": 0.3689,
+        "model": {
+          "precision": 0.6057,
+          "recall": 0.8345,
+          "f1": 0.7019,
+          "pr_auc": 0.8226,
+          "tp": 5147,
+          "fp": 3351,
+          "fn": 1021
+        },
+        "since_last_rule": {
+          "precision": 0.6884,
+          "recall": 0.4974,
+          "f1": 0.5775,
+          "pr_auc": 0.7092,
+          "tp": 3068,
+          "fp": 1389,
+          "fn": 3100
+        },
+        "historical_rate": {
+          "precision": 0.4386,
+          "recall": 0.5916,
+          "f1": 0.5038,
+          "pr_auc": 0.4244,
+          "tp": 3649,
+          "fp": 4670,
+          "fn": 2519
+        }
+      },
+      ">=30.0 C": {
+        "n": 14306,
+        "positives": 3435,
+        "base_rate": 0.2401,
+        "model": {
+          "precision": 0.466,
+          "recall": 0.7642,
+          "f1": 0.579,
+          "pr_auc": 0.6649,
+          "tp": 2625,
+          "fp": 3008,
+          "fn": 810
+        },
+        "since_last_rule": {
+          "precision": 0.5076,
+          "recall": 0.4169,
+          "f1": 0.4578,
+          "pr_auc": 0.5456,
+          "tp": 1432,
+          "fp": 1389,
+          "fn": 2003
+        },
+        "historical_rate": {
+          "precision": 0.2791,
+          "recall": 0.8463,
+          "f1": 0.4198,
+          "pr_auc": 0.2907,
+          "tp": 2907,
+          "fp": 7507,
+          "fn": 528
+        }
+      },
+      "between": {
+        "n": 524754,
+        "positives": 105406,
+        "base_rate": 0.2009,
+        "model": {
+          "precision": 0.4667,
+          "recall": 0.6649,
+          "f1": 0.5485,
+          "pr_auc": 0.623,
+          "tp": 70087,
+          "fp": 80076,
+          "fn": 35319
+        },
+        "since_last_rule": {
+          "precision": 0.4809,
+          "recall": 0.4174,
+          "f1": 0.4469,
+          "pr_auc": 0.5105,
+          "tp": 43992,
+          "fp": 47493,
+          "fn": 61414
+        },
+        "historical_rate": {
+          "precision": 0.2383,
+          "recall": 0.735,
+          "f1": 0.3599,
+          "pr_auc": 0.2407,
+          "tp": 77469,
+          "fp": 247589,
+          "fn": 27937
+        }
+      },
+      "weather missing": {
+        "n": 83,
+        "positives": 15,
+        "base_rate": 0.1807,
+        "model": {
+          "precision": 0.5,
+          "recall": 0.3333,
+          "f1": 0.4,
+          "pr_auc": 0.4517,
+          "tp": 5,
+          "fp": 5,
+          "fn": 10
+        },
+        "since_last_rule": {
+          "precision": 0.2143,
+          "recall": 0.2,
+          "f1": 0.2069,
+          "pr_auc": 0.2455,
+          "tp": 3,
+          "fp": 11,
+          "fn": 12
+        },
+        "historical_rate": {
+          "precision": 0.1807,
+          "recall": 1.0,
+          "f1": 0.3061,
+          "pr_auc": 0.1977,
+          "tp": 15,
+          "fp": 68,
+          "fn": 0
+        }
+      }
+    },
+    "by_phase": {
+      "continuation": {
+        "n": 113259,
+        "positives": 38581,
+        "base_rate": 0.3406,
+        "model": {
+          "precision": 0.5432,
+          "recall": 0.7575,
+          "f1": 0.6327,
+          "pr_auc": 0.7372,
+          "tp": 29224,
+          "fp": 24577,
+          "fn": 9357
+        },
+        "since_last_rule": {
+          "precision": 0.6836,
+          "recall": 0.4269,
+          "f1": 0.5256,
+          "pr_auc": 0.656,
+          "tp": 16470,
+          "fp": 7624,
+          "fn": 22111
+        },
+        "historical_rate": {
+          "precision": 0.3639,
+          "recall": 0.7925,
+          "f1": 0.4987,
+          "pr_auc": 0.3682,
+          "tp": 30574,
+          "fp": 53451,
+          "fn": 8007
+        }
+      },
+      "no previous bin": {
+        "n": 14069,
+        "positives": 648,
+        "base_rate": 0.0461,
+        "model": {
+          "precision": 0.2094,
+          "recall": 0.5355,
+          "f1": 0.3011,
+          "pr_auc": 0.327,
+          "tp": 347,
+          "fp": 1310,
+          "fn": 301
+        },
+        "since_last_rule": {
+          "precision": 0.8182,
+          "recall": 0.1528,
+          "f1": 0.2575,
+          "pr_auc": 0.2033,
+          "tp": 99,
+          "fp": 22,
+          "fn": 549
+        },
+        "historical_rate": {
+          "precision": 0.0957,
+          "recall": 0.0833,
+          "f1": 0.0891,
+          "pr_auc": 0.1052,
+          "tp": 54,
+          "fp": 510,
+          "fn": 594
+        }
+      },
+      "onset": {
+        "n": 428534,
+        "positives": 75795,
+        "base_rate": 0.1769,
+        "model": {
+          "precision": 0.4437,
+          "recall": 0.6372,
+          "f1": 0.5231,
+          "pr_auc": 0.5852,
+          "tp": 48293,
+          "fp": 60553,
+          "fn": 27502
+        },
+        "since_last_rule": {
+          "precision": 0.4282,
+          "recall": 0.4212,
+          "f1": 0.4247,
+          "pr_auc": 0.4769,
+          "tp": 31926,
+          "fp": 42636,
+          "fn": 43869
+        },
+        "historical_rate": {
+          "precision": 0.206,
+          "recall": 0.7047,
+          "f1": 0.3188,
+          "pr_auc": 0.2063,
+          "tp": 53412,
+          "fp": 205873,
+          "fn": 22383
+        }
+      }
+    },
+    "gap_in_progress_by_phase": {
+      "continuation": 0.0637,
+      "no previous bin": 0.0071,
+      "onset": 0.0213
+    },
+    "onset_by_line_gap_share_prev30": {
+      "(0, 0.1]": {
+        "n": 119214,
+        "positives": 15013,
+        "base_rate": 0.1259,
+        "model": {
+          "precision": 0.3707,
+          "recall": 0.4597,
+          "f1": 0.4104,
+          "pr_auc": 0.4329,
+          "tp": 6901,
+          "fp": 11715,
+          "fn": 8112
+        },
+        "since_last_rule": {
+          "precision": 0.3021,
+          "recall": 0.3364,
+          "f1": 0.3183,
+          "pr_auc": 0.3326,
+          "tp": 5050,
+          "fp": 11668,
+          "fn": 9963
+        },
+        "historical_rate": {
+          "precision": 0.1411,
+          "recall": 0.6153,
+          "f1": 0.2295,
+          "pr_auc": 0.1395,
+          "tp": 9238,
+          "fp": 56238,
+          "fn": 5775
+        }
+      },
+      "0": {
+        "n": 88716,
+        "positives": 6420,
+        "base_rate": 0.0724,
+        "model": {
+          "precision": 0.2577,
+          "recall": 0.3231,
+          "f1": 0.2867,
+          "pr_auc": 0.2702,
+          "tp": 2074,
+          "fp": 5974,
+          "fn": 4346
+        },
+        "since_last_rule": {
+          "precision": 0.172,
+          "recall": 0.2576,
+          "f1": 0.2063,
+          "pr_auc": 0.1978,
+          "tp": 1654,
+          "fp": 7963,
+          "fn": 4766
+        },
+        "historical_rate": {
+          "precision": 0.0851,
+          "recall": 0.5098,
+          "f1": 0.1459,
+          "pr_auc": 0.0804,
+          "tp": 3273,
+          "fp": 35168,
+          "fn": 3147
+        }
+      },
+      ">0.1": {
+        "n": 220604,
+        "positives": 54362,
+        "base_rate": 0.2464,
+        "model": {
+          "precision": 0.4784,
+          "recall": 0.7233,
+          "f1": 0.5759,
+          "pr_auc": 0.6534,
+          "tp": 39318,
+          "fp": 42864,
+          "fn": 15044
+        },
+        "since_last_rule": {
+          "precision": 0.523,
+          "recall": 0.464,
+          "f1": 0.4917,
+          "pr_auc": 0.5699,
+          "tp": 25222,
+          "fp": 23005,
+          "fn": 29140
+        },
+        "historical_rate": {
+          "precision": 0.2633,
+          "recall": 0.7524,
+          "f1": 0.39,
+          "pr_auc": 0.2673,
+          "tp": 40901,
+          "fp": 114467,
+          "fn": 13461
+        }
+      }
+    },
+    "missed_positives": {
+      "n": 37160,
+      "share_by_phase": {
+        "onset": 0.7401,
+        "continuation": 0.2518,
+        "no previous bin": 0.0081
+      },
+      "share_of_all_positives_by_phase": {
+        "onset": 0.6589,
+        "continuation": 0.3354,
+        "no previous bin": 0.0056
+      }
+    }
+  },
+  "days": {
+    "n_days": 350,
+    "daily_base_rate_quantiles": {
+      "0.1": 0.0747,
+      "0.5": 0.1875,
+      "0.9": 0.3252
+    },
+    "worst_10_by_base_rate": [
+      {
+        "service_date": 20260126,
+        "n": 1609,
+        "positives": 1504,
+        "base_rate": 0.9347,
+        "tp": 1474,
+        "predicted": 1560,
+        "line_gap_share_mean": 0.8235,
+        "recall": 0.9801,
+        "precision": 0.9449,
+        "snowfall_cm": 6.93,
+        "precip_mm": 10.1,
+        "tmin_c": -11.4,
+        "tmax_c": -1.5,
+        "dow": "Monday"
+      },
+      {
+        "service_date": 20260128,
+        "n": 1582,
+        "positives": 1404,
+        "base_rate": 0.8875,
+        "tp": 1326,
+        "predicted": 1440,
+        "line_gap_share_mean": 0.7675,
+        "recall": 0.9444,
+        "precision": 0.9208,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": -13.8,
+        "tmax_c": -6.1,
+        "dow": "Wednesday"
+      },
+      {
+        "service_date": 20260127,
+        "n": 1613,
+        "positives": 1400,
+        "base_rate": 0.8679,
+        "tp": 1343,
+        "predicted": 1473,
+        "line_gap_share_mean": 0.7907,
+        "recall": 0.9593,
+        "precision": 0.9117,
+        "snowfall_cm": 0.07,
+        "precip_mm": 0.1,
+        "tmin_c": -13.9,
+        "tmax_c": -6.9,
+        "dow": "Tuesday"
+      },
+      {
+        "service_date": 20260129,
+        "n": 1616,
+        "positives": 1179,
+        "base_rate": 0.7296,
+        "tp": 1084,
+        "predicted": 1320,
+        "line_gap_share_mean": 0.6895,
+        "recall": 0.9194,
+        "precision": 0.8212,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": -14.7,
+        "tmax_c": -6.1,
+        "dow": "Thursday"
+      },
+      {
+        "service_date": 20260223,
+        "n": 1584,
+        "positives": 1133,
+        "base_rate": 0.7153,
+        "tp": 1065,
+        "predicted": 1325,
+        "line_gap_share_mean": 0.5294,
+        "recall": 0.94,
+        "precision": 0.8038,
+        "snowfall_cm": 19.67,
+        "precip_mm": 28.1,
+        "tmin_c": -4.9,
+        "tmax_c": 0.8,
+        "dow": "Monday"
+      },
+      {
+        "service_date": 20260130,
+        "n": 1693,
+        "positives": 893,
+        "base_rate": 0.5275,
+        "tp": 814,
+        "predicted": 1234,
+        "line_gap_share_mean": 0.519,
+        "recall": 0.9115,
+        "precision": 0.6596,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": -16.1,
+        "tmax_c": -9.8,
+        "dow": "Friday"
+      },
+      {
+        "service_date": 20260310,
+        "n": 1619,
+        "positives": 810,
+        "base_rate": 0.5003,
+        "tp": 739,
+        "predicted": 981,
+        "line_gap_share_mean": 0.4892,
+        "recall": 0.9123,
+        "precision": 0.7533,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": 6.0,
+        "tmax_c": 22.3,
+        "dow": "Tuesday"
+      },
+      {
+        "service_date": 20251216,
+        "n": 1613,
+        "positives": 736,
+        "base_rate": 0.4563,
+        "tp": 627,
+        "predicted": 1005,
+        "line_gap_share_mean": 0.4313,
+        "recall": 0.8519,
+        "precision": 0.6239,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": -6.5,
+        "tmax_c": 1.9,
+        "dow": "Tuesday"
+      },
+      {
+        "service_date": 20260125,
+        "n": 1551,
+        "positives": 674,
+        "base_rate": 0.4346,
+        "tp": 592,
+        "predicted": 893,
+        "line_gap_share_mean": 0.3552,
+        "recall": 0.8783,
+        "precision": 0.6629,
+        "snowfall_cm": 23.24,
+        "precip_mm": 33.2,
+        "tmin_c": -16.5,
+        "tmax_c": -2.0,
+        "dow": "Sunday"
+      },
+      {
+        "service_date": 20260202,
+        "n": 1614,
+        "positives": 699,
+        "base_rate": 0.4331,
+        "tp": 568,
+        "predicted": 940,
+        "line_gap_share_mean": 0.4161,
+        "recall": 0.8126,
+        "precision": 0.6043,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": -11.0,
+        "tmax_c": -1.6,
+        "dow": "Monday"
+      }
+    ],
+    "snowiest_5": [
+      {
+        "service_date": 20260125,
+        "n": 1551,
+        "positives": 674,
+        "base_rate": 0.4346,
+        "tp": 592,
+        "predicted": 893,
+        "line_gap_share_mean": 0.3552,
+        "recall": 0.8783,
+        "precision": 0.6629,
+        "snowfall_cm": 23.24,
+        "precip_mm": 33.2,
+        "tmin_c": -16.5,
+        "tmax_c": -2.0,
+        "dow": "Sunday"
+      },
+      {
+        "service_date": 20260223,
+        "n": 1584,
+        "positives": 1133,
+        "base_rate": 0.7153,
+        "tp": 1065,
+        "predicted": 1325,
+        "line_gap_share_mean": 0.5294,
+        "recall": 0.94,
+        "precision": 0.8038,
+        "snowfall_cm": 19.67,
+        "precip_mm": 28.1,
+        "tmin_c": -4.9,
+        "tmax_c": 0.8,
+        "dow": "Monday"
+      },
+      {
+        "service_date": 20260220,
+        "n": 1690,
+        "positives": 401,
+        "base_rate": 0.2373,
+        "tp": 311,
+        "predicted": 745,
+        "line_gap_share_mean": 0.2351,
+        "recall": 0.7756,
+        "precision": 0.4174,
+        "snowfall_cm": 9.94,
+        "precip_mm": 14.7,
+        "tmin_c": -3.9,
+        "tmax_c": 1.8,
+        "dow": "Friday"
+      },
+      {
+        "service_date": 20260126,
+        "n": 1609,
+        "positives": 1504,
+        "base_rate": 0.9347,
+        "tp": 1474,
+        "predicted": 1560,
+        "line_gap_share_mean": 0.8235,
+        "recall": 0.9801,
+        "precision": 0.9449,
+        "snowfall_cm": 6.93,
+        "precip_mm": 10.1,
+        "tmin_c": -11.4,
+        "tmax_c": -1.5,
+        "dow": "Monday"
+      },
+      {
+        "service_date": 20260118,
+        "n": 1551,
+        "positives": 291,
+        "base_rate": 0.1876,
+        "tp": 131,
+        "predicted": 279,
+        "line_gap_share_mean": 0.1799,
+        "recall": 0.4502,
+        "precision": 0.4695,
+        "snowfall_cm": 6.16,
+        "precip_mm": 9.0,
+        "tmin_c": -2.7,
+        "tmax_c": 1.3,
+        "dow": "Sunday"
+      }
+    ],
+    "lowest_recall_10_among_days_with_200plus_gaps": [
+      {
+        "service_date": 20260216,
+        "n": 1616,
+        "positives": 229,
+        "base_rate": 0.1417,
+        "tp": 56,
+        "predicted": 113,
+        "line_gap_share_mean": 0.1394,
+        "recall": 0.2445,
+        "precision": 0.4956,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": -6.5,
+        "tmax_c": 1.8,
+        "dow": "Monday"
+      },
+      {
+        "service_date": 20261012,
+        "n": 1616,
+        "positives": 256,
+        "base_rate": 0.1584,
+        "tp": 69,
+        "predicted": 153,
+        "line_gap_share_mean": 0.1552,
+        "recall": 0.2695,
+        "precision": 0.451,
+        "snowfall_cm": 0.0,
+        "precip_mm": 3.7,
+        "tmin_c": 9.5,
+        "tmax_c": 21.3,
+        "dow": "Monday"
+      },
+      {
+        "service_date": 20260228,
+        "n": 1699,
+        "positives": 213,
+        "base_rate": 0.1254,
+        "tp": 69,
+        "predicted": 152,
+        "line_gap_share_mean": 0.1244,
+        "recall": 0.3239,
+        "precision": 0.4539,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": -4.8,
+        "tmax_c": 6.4,
+        "dow": "Saturday"
+      },
+      {
+        "service_date": 20261010,
+        "n": 1694,
+        "positives": 200,
+        "base_rate": 0.1181,
+        "tp": 66,
+        "predicted": 150,
+        "line_gap_share_mean": 0.1169,
+        "recall": 0.33,
+        "precision": 0.44,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": 8.3,
+        "tmax_c": 16.7,
+        "dow": "Saturday"
+      },
+      {
+        "service_date": 20260314,
+        "n": 1694,
+        "positives": 230,
+        "base_rate": 0.1358,
+        "tp": 79,
+        "predicted": 182,
+        "line_gap_share_mean": 0.1342,
+        "recall": 0.3435,
+        "precision": 0.4341,
+        "snowfall_cm": 0.35,
+        "precip_mm": 0.6,
+        "tmin_c": 0.6,
+        "tmax_c": 7.6,
+        "dow": "Saturday"
+      },
+      {
+        "service_date": 20261004,
+        "n": 1550,
+        "positives": 262,
+        "base_rate": 0.169,
+        "tp": 92,
+        "predicted": 171,
+        "line_gap_share_mean": 0.1672,
+        "recall": 0.3511,
+        "precision": 0.538,
+        "snowfall_cm": 0.0,
+        "precip_mm": 4.3,
+        "tmin_c": 9.7,
+        "tmax_c": 16.3,
+        "dow": "Sunday"
+      },
+      {
+        "service_date": 20251207,
+        "n": 1551,
+        "positives": 290,
+        "base_rate": 0.187,
+        "tp": 106,
+        "predicted": 206,
+        "line_gap_share_mean": 0.1819,
+        "recall": 0.3655,
+        "precision": 0.5146,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": -3.2,
+        "tmax_c": 4.0,
+        "dow": "Sunday"
+      },
+      {
+        "service_date": 20260103,
+        "n": 1692,
+        "positives": 269,
+        "base_rate": 0.159,
+        "tp": 99,
+        "predicted": 197,
+        "line_gap_share_mean": 0.158,
+        "recall": 0.368,
+        "precision": 0.5025,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": -8.0,
+        "tmax_c": -0.8,
+        "dow": "Saturday"
+      },
+      {
+        "service_date": 20261114,
+        "n": 1693,
+        "positives": 347,
+        "base_rate": 0.205,
+        "tp": 129,
+        "predicted": 287,
+        "line_gap_share_mean": 0.2039,
+        "recall": 0.3718,
+        "precision": 0.4495,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": -0.0,
+        "tmax_c": 6.6,
+        "dow": "Saturday"
+      },
+      {
+        "service_date": 20261011,
+        "n": 1538,
+        "positives": 280,
+        "base_rate": 0.1821,
+        "tp": 109,
+        "predicted": 192,
+        "line_gap_share_mean": 0.1623,
+        "recall": 0.3893,
+        "precision": 0.5677,
+        "snowfall_cm": 0.0,
+        "precip_mm": 30.7,
+        "tmin_c": 6.6,
+        "tmax_c": 13.7,
+        "dow": "Sunday"
+      }
+    ],
+    "holidays": [
+      {
+        "service_date": 20251225,
+        "n": 1550,
+        "positives": 258,
+        "base_rate": 0.1665,
+        "tp": 107,
+        "predicted": 172,
+        "line_gap_share_mean": 0.1612,
+        "recall": 0.4147,
+        "precision": 0.6221,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": -8.2,
+        "tmax_c": 4.2,
+        "dow": "Thursday"
+      },
+      {
+        "service_date": 20260101,
+        "n": 1548,
+        "positives": 347,
+        "base_rate": 0.2242,
+        "tp": 188,
+        "predicted": 348,
+        "line_gap_share_mean": 0.2168,
+        "recall": 0.5418,
+        "precision": 0.5402,
+        "snowfall_cm": 1.54,
+        "precip_mm": 2.2,
+        "tmin_c": -9.6,
+        "tmax_c": -1.0,
+        "dow": "Thursday"
+      },
+      {
+        "service_date": 20260119,
+        "n": 1614,
+        "positives": 382,
+        "base_rate": 0.2367,
+        "tp": 195,
+        "predicted": 315,
+        "line_gap_share_mean": 0.228,
+        "recall": 0.5105,
+        "precision": 0.619,
+        "snowfall_cm": 2.1,
+        "precip_mm": 3.0,
+        "tmin_c": -5.0,
+        "tmax_c": 0.2,
+        "dow": "Monday"
+      },
+      {
+        "service_date": 20260216,
+        "n": 1616,
+        "positives": 229,
+        "base_rate": 0.1417,
+        "tp": 56,
+        "predicted": 113,
+        "line_gap_share_mean": 0.1394,
+        "recall": 0.2445,
+        "precision": 0.4956,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": -6.5,
+        "tmax_c": 1.8,
+        "dow": "Monday"
+      },
+      {
+        "service_date": 20260317,
+        "n": 1614,
+        "positives": 630,
+        "base_rate": 0.3903,
+        "tp": 472,
+        "predicted": 782,
+        "line_gap_share_mean": 0.3788,
+        "recall": 0.7492,
+        "precision": 0.6036,
+        "snowfall_cm": 0.0,
+        "precip_mm": 7.6,
+        "tmin_c": -3.0,
+        "tmax_c": 15.0,
+        "dow": "Tuesday"
+      },
+      {
+        "service_date": 20260420,
+        "n": 1615,
+        "positives": 391,
+        "base_rate": 0.2421,
+        "tp": 220,
+        "predicted": 475,
+        "line_gap_share_mean": 0.2398,
+        "recall": 0.5627,
+        "precision": 0.4632,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.4,
+        "tmin_c": 1.4,
+        "tmax_c": 10.1,
+        "dow": "Monday"
+      },
+      {
+        "service_date": 20260525,
+        "n": 1549,
+        "positives": 91,
+        "base_rate": 0.0587,
+        "tp": 36,
+        "predicted": 71,
+        "line_gap_share_mean": 0.0581,
+        "recall": 0.3956,
+        "precision": 0.507,
+        "snowfall_cm": 0.0,
+        "precip_mm": 4.9,
+        "tmin_c": 12.3,
+        "tmax_c": 24.1,
+        "dow": "Monday"
+      },
+      {
+        "service_date": 20260619,
+        "n": 1693,
+        "positives": 253,
+        "base_rate": 0.1494,
+        "tp": 173,
+        "predicted": 485,
+        "line_gap_share_mean": 0.1463,
+        "recall": 0.6838,
+        "precision": 0.3567,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": 19.2,
+        "tmax_c": 26.1,
+        "dow": "Friday"
+      },
+      {
+        "service_date": 20260703,
+        "n": 1693,
+        "positives": 184,
+        "base_rate": 0.1087,
+        "tp": 96,
+        "predicted": 283,
+        "line_gap_share_mean": 0.105,
+        "recall": 0.5217,
+        "precision": 0.3392,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.5,
+        "tmin_c": 26.6,
+        "tmax_c": 37.4,
+        "dow": "Friday"
+      },
+      {
+        "service_date": 20260704,
+        "n": 1694,
+        "positives": 402,
+        "base_rate": 0.2373,
+        "tp": 333,
+        "predicted": 712,
+        "line_gap_share_mean": 0.23,
+        "recall": 0.8284,
+        "precision": 0.4677,
+        "snowfall_cm": 0.0,
+        "precip_mm": 1.1,
+        "tmin_c": 24.4,
+        "tmax_c": 34.7,
+        "dow": "Saturday"
+      },
+      {
+        "service_date": 20260907,
+        "n": 1551,
+        "positives": 157,
+        "base_rate": 0.1012,
+        "tp": 50,
+        "predicted": 132,
+        "line_gap_share_mean": 0.0971,
+        "recall": 0.3185,
+        "precision": 0.3788,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": 13.2,
+        "tmax_c": 25.9,
+        "dow": "Monday"
+      },
+      {
+        "service_date": 20261012,
+        "n": 1616,
+        "positives": 256,
+        "base_rate": 0.1584,
+        "tp": 69,
+        "predicted": 153,
+        "line_gap_share_mean": 0.1552,
+        "recall": 0.2695,
+        "precision": 0.451,
+        "snowfall_cm": 0.0,
+        "precip_mm": 3.7,
+        "tmin_c": 9.5,
+        "tmax_c": 21.3,
+        "dow": "Monday"
+      },
+      {
+        "service_date": 20261111,
+        "n": 1533,
+        "positives": 310,
+        "base_rate": 0.2022,
+        "tp": 226,
+        "predicted": 506,
+        "line_gap_share_mean": 0.2003,
+        "recall": 0.729,
+        "precision": 0.4466,
+        "snowfall_cm": 0.0,
+        "precip_mm": 0.0,
+        "tmin_c": 6.7,
+        "tmax_c": 13.1,
+        "dow": "Wednesday"
+      },
+      {
+        "service_date": 20261126,
+        "n": 1551,
+        "positives": 237,
+        "base_rate": 0.1528,
+        "tp": 94,
+        "predicted": 171,
+        "line_gap_share_mean": 0.1412,
+        "recall": 0.3966,
+        "precision": 0.5497,
+        "snowfall_cm": 0.0,
+        "precip_mm": 35.5,
+        "tmin_c": 1.7,
+        "tmax_c": 8.8,
+        "dow": "Thursday"
+      }
+    ]
+  }
+}

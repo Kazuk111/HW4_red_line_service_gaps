@@ -1,0 +1,1557 @@
+{
+  "source": {
+    "predictions": "data/processed/test_predictions_main.parquet",
+    "alerts": {
+      "url": "https://performancedata.mbta.com/lamp/tableau/alerts/LAMP_RT_ALERTS.parquet",
+      "retrieved_utc": "2026-12-02T05:19:49+00:00",
+      "last_modified": "Wed, 02 Dec 2026 05:13:12 GMT",
+      "size_bytes": 135227245,
+      "sha256": "a1e4f26343305bdc60e2ee17e71b3d6cc701f6ac4f984233abe38420a7b9f6ab"
+    }
+  },
+  "rules": {
+    "effects": [
+      "DELAY",
+      "SHUTTLE",
+      "STATION_CLOSURE",
+      "SUSPENSION"
+    ],
+    "first_lifecycle": "NEW",
+    "max_live_h": 48,
+    "lead_min": 30,
+    "cause_groups": {
+      "disabled train": [
+        "DISABLED_TRAIN"
+      ],
+      "infrastructure": [
+        "CONSTRUCTION",
+        "ELECTRICAL_WORK",
+        "MAINTENANCE",
+        "POWER_PROBLEM",
+        "SIGNAL_PROBLEM",
+        "SINGLE_TRACKING",
+        "SWITCH_PROBLEM",
+        "TRACK_PROBLEM",
+        "TRACK_WORK"
+      ],
+      "medical emergency": [
+        "MEDICAL_EMERGENCY"
+      ],
+      "police / fire": [
+        "FIRE",
+        "FIRE_DEPARTMENT_ACTIVITY",
+        "POLICE_ACTION",
+        "POLICE_ACTIVITY"
+      ],
+      "weather": [
+        "WEATHER"
+      ]
+    },
+    "variants": {
+      "primary (station scope, 30-min lead)": {
+        "scope": "station",
+        "lead_min": 30
+      },
+      "strict (station scope, no lead)": {
+        "scope": "station",
+        "lead_min": 0
+      },
+      "line (any Red Line alert, 30-min lead)": {
+        "scope": "line",
+        "lead_min": 30
+      }
+    }
+  },
+  "alerts": {
+    "selected_live_in_test_period": 624,
+    "route_wide": 496,
+    "station_scoped_with_no_red_line_station": 0,
+    "by_effect_detail": {
+      "DELAY": 604,
+      "SHUTTLE": 14,
+      "DELAY|SHUTTLE": 3,
+      "STATION_CLOSURE": 2,
+      "DELAY|SHUTTLE|SUSPENSION": 1
+    },
+    "by_cause_group": {
+      "disabled train": 297,
+      "infrastructure": 129,
+      "police / fire": 75,
+      "medical emergency": 72,
+      "other / unknown": 48,
+      "weather": 3
+    },
+    "live_h_quantiles": {
+      "0.1": 0.28,
+      "0.5": 0.75,
+      "0.9": 2.26,
+      "0.99": 15.05
+    },
+    "excluded_live_over_max": [
+      {
+        "alert_id": 701037,
+        "created": "2026-03-02 10:42",
+        "closed": "2026-03-12 02:59",
+        "live_h": 231.28,
+        "cause_detail": "MAINTENANCE",
+        "header": "Red Line riders can expect longer travel times on the Braintree Branch nightly from 8 PM, to end of service, beginning on Feb 28. This is to allow for critical signal work near JFK/UMass."
+      },
+      {
+        "alert_id": 1001912,
+        "created": "2026-03-22 22:51",
+        "closed": "2026-04-08 09:00",
+        "live_h": 394.15,
+        "cause_detail": "MAINTENANCE",
+        "header": "Red Line riders can expect longer travel times nightly from 8 PM, to end of service. Beginning on March 26, regular service will operate between Braintree and JFK/UMass. For continued service, please transfer to an Alewife-Ashmont train at JFK/UMass."
+      }
+    ]
+  },
+  "variants": {
+    "primary (station scope, 30-min lead)": {
+      "share_of_test_bins_during_alert": 0.1697,
+      "share_of_gap_bins_during_alert": 0.3279,
+      "share_of_caught_gap_bins_during_alert": 0.3805,
+      "share_of_missed_gap_bins_during_alert": 0.2176,
+      "share_of_missed_onset_bins_during_alert": 0.1952,
+      "share_of_missed_sudden_onset_bins_during_alert": 0.1348,
+      "all_bins": {
+        "during alert": {
+          "n": 94341,
+          "positives": 37713,
+          "base_rate": 0.3998,
+          "model": {
+            "precision": 0.6354,
+            "recall": 0.7856,
+            "f1": 0.7025,
+            "pr_auc": 0.806,
+            "tp": 29628,
+            "fp": 17004,
+            "fn": 8085
+          },
+          "since_last_rule": {
+            "precision": 0.7187,
+            "recall": 0.5122,
+            "f1": 0.5981,
+            "pr_auc": 0.7292,
+            "tp": 19315,
+            "fp": 7561,
+            "fn": 18398
+          },
+          "historical_rate": {
+            "precision": 0.4406,
+            "recall": 0.7679,
+            "f1": 0.5599,
+            "pr_auc": 0.4502,
+            "tp": 28958,
+            "fp": 36768,
+            "fn": 8755
+          },
+          "persistence": {
+            "precision": 0.4959,
+            "recall": 0.442,
+            "f1": 0.4674,
+            "pr_auc": 0.4423,
+            "tp": 16671,
+            "fp": 16945,
+            "fn": 21042
+          }
+        },
+        "no alert": {
+          "n": 461521,
+          "positives": 77311,
+          "base_rate": 0.1675,
+          "model": {
+            "precision": 0.4099,
+            "recall": 0.6239,
+            "f1": 0.4948,
+            "pr_auc": 0.5433,
+            "tp": 48236,
+            "fp": 69436,
+            "fn": 29075
+          },
+          "since_last_rule": {
+            "precision": 0.4058,
+            "recall": 0.3774,
+            "f1": 0.3911,
+            "pr_auc": 0.4353,
+            "tp": 29180,
+            "fp": 42721,
+            "fn": 48131
+          },
+          "historical_rate": {
+            "precision": 0.198,
+            "recall": 0.7125,
+            "f1": 0.3099,
+            "pr_auc": 0.1982,
+            "tp": 55082,
+            "fp": 223066,
+            "fn": 22229
+          },
+          "persistence": {
+            "precision": 0.2503,
+            "recall": 0.2491,
+            "f1": 0.2497,
+            "pr_auc": 0.1881,
+            "tp": 19257,
+            "fp": 57689,
+            "fn": 58054
+          }
+        }
+      },
+      "onset_bins": {
+        "during alert": {
+          "n": 57904,
+          "positives": 19192,
+          "base_rate": 0.3314,
+          "model": {
+            "precision": 0.5936,
+            "recall": 0.7203,
+            "f1": 0.6508,
+            "pr_auc": 0.7452,
+            "tp": 13824,
+            "fp": 9465,
+            "fn": 5368
+          },
+          "since_last_rule": {
+            "precision": 0.6359,
+            "recall": 0.5101,
+            "f1": 0.5661,
+            "pr_auc": 0.6723,
+            "tp": 9789,
+            "fp": 5604,
+            "fn": 9403
+          },
+          "historical_rate": {
+            "precision": 0.3665,
+            "recall": 0.7281,
+            "f1": 0.4876,
+            "pr_auc": 0.3689,
+            "tp": 13973,
+            "fp": 24148,
+            "fn": 5219
+          },
+          "persistence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.3314,
+            "tp": 0,
+            "fp": 0,
+            "fn": 19192
+          }
+        },
+        "no alert": {
+          "n": 370630,
+          "positives": 56603,
+          "base_rate": 0.1527,
+          "model": {
+            "precision": 0.4029,
+            "recall": 0.609,
+            "f1": 0.4849,
+            "pr_auc": 0.5285,
+            "tp": 34469,
+            "fp": 51088,
+            "fn": 22134
+          },
+          "since_last_rule": {
+            "precision": 0.3741,
+            "recall": 0.3911,
+            "f1": 0.3824,
+            "pr_auc": 0.4197,
+            "tp": 22137,
+            "fp": 37032,
+            "fn": 34466
+          },
+          "historical_rate": {
+            "precision": 0.1783,
+            "recall": 0.6968,
+            "f1": 0.284,
+            "pr_auc": 0.1788,
+            "tp": 39439,
+            "fp": 181725,
+            "fn": 17164
+          },
+          "persistence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.1527,
+            "tp": 0,
+            "fp": 0,
+            "fn": 56603
+          }
+        }
+      },
+      "sudden_onset_bins": {
+        "during alert": {
+          "n": 5435,
+          "positives": 865,
+          "base_rate": 0.1592,
+          "model": {
+            "precision": 0.4596,
+            "recall": 0.3225,
+            "f1": 0.3791,
+            "pr_auc": 0.4453,
+            "tp": 279,
+            "fp": 328,
+            "fn": 586
+          },
+          "since_last_rule": {
+            "precision": 0.3605,
+            "recall": 0.3168,
+            "f1": 0.3372,
+            "pr_auc": 0.3587,
+            "tp": 274,
+            "fp": 486,
+            "fn": 591
+          },
+          "historical_rate": {
+            "precision": 0.1741,
+            "recall": 0.4543,
+            "f1": 0.2518,
+            "pr_auc": 0.1751,
+            "tp": 393,
+            "fp": 1864,
+            "fn": 472
+          },
+          "persistence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.1592,
+            "tp": 0,
+            "fp": 0,
+            "fn": 865
+          }
+        },
+        "no alert": {
+          "n": 83281,
+          "positives": 5555,
+          "base_rate": 0.0667,
+          "model": {
+            "precision": 0.2412,
+            "recall": 0.3231,
+            "f1": 0.2762,
+            "pr_auc": 0.2524,
+            "tp": 1795,
+            "fp": 5646,
+            "fn": 3760
+          },
+          "since_last_rule": {
+            "precision": 0.1558,
+            "recall": 0.2484,
+            "f1": 0.1915,
+            "pr_auc": 0.1816,
+            "tp": 1380,
+            "fp": 7477,
+            "fn": 4175
+          },
+          "historical_rate": {
+            "precision": 0.0796,
+            "recall": 0.5185,
+            "f1": 0.138,
+            "pr_auc": 0.0753,
+            "tp": 2880,
+            "fp": 33304,
+            "fn": 2675
+          },
+          "persistence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.0667,
+            "tp": 0,
+            "fp": 0,
+            "fn": 5555
+          }
+        }
+      }
+    },
+    "strict (station scope, no lead)": {
+      "share_of_test_bins_during_alert": 0.136,
+      "share_of_gap_bins_during_alert": 0.2906,
+      "share_of_caught_gap_bins_during_alert": 0.3435,
+      "share_of_missed_gap_bins_during_alert": 0.1799,
+      "share_of_missed_onset_bins_during_alert": 0.1595,
+      "share_of_missed_sudden_onset_bins_during_alert": 0.1077,
+      "all_bins": {
+        "during alert": {
+          "n": 75597,
+          "positives": 33428,
+          "base_rate": 0.4422,
+          "model": {
+            "precision": 0.6612,
+            "recall": 0.8,
+            "f1": 0.724,
+            "pr_auc": 0.8278,
+            "tp": 26744,
+            "fp": 13705,
+            "fn": 6684
+          },
+          "since_last_rule": {
+            "precision": 0.7517,
+            "recall": 0.5298,
+            "f1": 0.6215,
+            "pr_auc": 0.7618,
+            "tp": 17710,
+            "fp": 5849,
+            "fn": 15718
+          },
+          "historical_rate": {
+            "precision": 0.4822,
+            "recall": 0.7703,
+            "f1": 0.5931,
+            "pr_auc": 0.4905,
+            "tp": 25748,
+            "fp": 27652,
+            "fn": 7680
+          },
+          "persistence": {
+            "precision": 0.52,
+            "recall": 0.4623,
+            "f1": 0.4894,
+            "pr_auc": 0.4781,
+            "tp": 15453,
+            "fp": 14267,
+            "fn": 17975
+          }
+        },
+        "no alert": {
+          "n": 480265,
+          "positives": 81596,
+          "base_rate": 0.1699,
+          "model": {
+            "precision": 0.4127,
+            "recall": 0.6265,
+            "f1": 0.4976,
+            "pr_auc": 0.5467,
+            "tp": 51120,
+            "fp": 72735,
+            "fn": 30476
+          },
+          "since_last_rule": {
+            "precision": 0.4093,
+            "recall": 0.3773,
+            "f1": 0.3926,
+            "pr_auc": 0.4378,
+            "tp": 30785,
+            "fp": 44433,
+            "fn": 50811
+          },
+          "historical_rate": {
+            "precision": 0.2007,
+            "recall": 0.7144,
+            "f1": 0.3133,
+            "pr_auc": 0.201,
+            "tp": 58292,
+            "fp": 232182,
+            "fn": 23304
+          },
+          "persistence": {
+            "precision": 0.2533,
+            "recall": 0.2509,
+            "f1": 0.2521,
+            "pr_auc": 0.1908,
+            "tp": 20475,
+            "fp": 60367,
+            "fn": 61121
+          }
+        }
+      },
+      "onset_bins": {
+        "during alert": {
+          "n": 43656,
+          "positives": 16210,
+          "base_rate": 0.3713,
+          "model": {
+            "precision": 0.6239,
+            "recall": 0.7294,
+            "f1": 0.6725,
+            "pr_auc": 0.7702,
+            "tp": 11823,
+            "fp": 7127,
+            "fn": 4387
+          },
+          "since_last_rule": {
+            "precision": 0.6741,
+            "recall": 0.5308,
+            "f1": 0.5939,
+            "pr_auc": 0.7093,
+            "tp": 8604,
+            "fp": 4160,
+            "fn": 7606
+          },
+          "historical_rate": {
+            "precision": 0.4078,
+            "recall": 0.7273,
+            "f1": 0.5226,
+            "pr_auc": 0.4074,
+            "tp": 11790,
+            "fp": 17122,
+            "fn": 4420
+          },
+          "persistence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.3713,
+            "tp": 0,
+            "fp": 0,
+            "fn": 16210
+          }
+        },
+        "no alert": {
+          "n": 384878,
+          "positives": 59585,
+          "base_rate": 0.1548,
+          "model": {
+            "precision": 0.4057,
+            "recall": 0.6121,
+            "f1": 0.488,
+            "pr_auc": 0.5323,
+            "tp": 36470,
+            "fp": 53426,
+            "fn": 23115
+          },
+          "since_last_rule": {
+            "precision": 0.3774,
+            "recall": 0.3914,
+            "f1": 0.3843,
+            "pr_auc": 0.4225,
+            "tp": 23322,
+            "fp": 38476,
+            "fn": 36263
+          },
+          "historical_rate": {
+            "precision": 0.1807,
+            "recall": 0.6985,
+            "f1": 0.2871,
+            "pr_auc": 0.1813,
+            "tp": 41622,
+            "fp": 188751,
+            "fn": 17963
+          },
+          "persistence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.1548,
+            "tp": 0,
+            "fp": 0,
+            "fn": 59585
+          }
+        }
+      },
+      "sudden_onset_bins": {
+        "during alert": {
+          "n": 3212,
+          "positives": 650,
+          "base_rate": 0.2024,
+          "model": {
+            "precision": 0.5417,
+            "recall": 0.28,
+            "f1": 0.3692,
+            "pr_auc": 0.4842,
+            "tp": 182,
+            "fp": 154,
+            "fn": 468
+          },
+          "since_last_rule": {
+            "precision": 0.4451,
+            "recall": 0.3308,
+            "f1": 0.3795,
+            "pr_auc": 0.4145,
+            "tp": 215,
+            "fp": 268,
+            "fn": 435
+          },
+          "historical_rate": {
+            "precision": 0.1906,
+            "recall": 0.4046,
+            "f1": 0.2591,
+            "pr_auc": 0.2056,
+            "tp": 263,
+            "fp": 1117,
+            "fn": 387
+          },
+          "persistence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.2024,
+            "tp": 0,
+            "fp": 0,
+            "fn": 650
+          }
+        },
+        "no alert": {
+          "n": 85504,
+          "positives": 5770,
+          "base_rate": 0.0675,
+          "model": {
+            "precision": 0.2453,
+            "recall": 0.3279,
+            "f1": 0.2807,
+            "pr_auc": 0.2571,
+            "tp": 1892,
+            "fp": 5820,
+            "fn": 3878
+          },
+          "since_last_rule": {
+            "precision": 0.1575,
+            "recall": 0.2494,
+            "f1": 0.1931,
+            "pr_auc": 0.1838,
+            "tp": 1439,
+            "fp": 7695,
+            "fn": 4331
+          },
+          "historical_rate": {
+            "precision": 0.0812,
+            "recall": 0.5217,
+            "f1": 0.1406,
+            "pr_auc": 0.0765,
+            "tp": 3010,
+            "fp": 34051,
+            "fn": 2760
+          },
+          "persistence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.0675,
+            "tp": 0,
+            "fp": 0,
+            "fn": 5770
+          }
+        }
+      }
+    },
+    "line (any Red Line alert, 30-min lead)": {
+      "share_of_test_bins_during_alert": 0.1824,
+      "share_of_gap_bins_during_alert": 0.3476,
+      "share_of_caught_gap_bins_during_alert": 0.4045,
+      "share_of_missed_gap_bins_during_alert": 0.2283,
+      "share_of_missed_onset_bins_during_alert": 0.2052,
+      "share_of_missed_sudden_onset_bins_during_alert": 0.1429,
+      "all_bins": {
+        "during alert": {
+          "n": 101410,
+          "positives": 39983,
+          "base_rate": 0.3943,
+          "model": {
+            "precision": 0.6344,
+            "recall": 0.7878,
+            "f1": 0.7028,
+            "pr_auc": 0.8054,
+            "tp": 31499,
+            "fp": 18152,
+            "fn": 8484
+          },
+          "since_last_rule": {
+            "precision": 0.7156,
+            "recall": 0.5121,
+            "f1": 0.597,
+            "pr_auc": 0.7263,
+            "tp": 20476,
+            "fp": 8137,
+            "fn": 19507
+          },
+          "historical_rate": {
+            "precision": 0.4355,
+            "recall": 0.7712,
+            "f1": 0.5566,
+            "pr_auc": 0.4457,
+            "tp": 30834,
+            "fp": 39974,
+            "fn": 9149
+          },
+          "persistence": {
+            "precision": 0.4985,
+            "recall": 0.4435,
+            "f1": 0.4694,
+            "pr_auc": 0.4405,
+            "tp": 17733,
+            "fp": 17837,
+            "fn": 22250
+          }
+        },
+        "no alert": {
+          "n": 454452,
+          "positives": 75041,
+          "base_rate": 0.1651,
+          "model": {
+            "precision": 0.4044,
+            "recall": 0.6179,
+            "f1": 0.4888,
+            "pr_auc": 0.5345,
+            "tp": 46365,
+            "fp": 68288,
+            "fn": 28676
+          },
+          "since_last_rule": {
+            "precision": 0.3993,
+            "recall": 0.3734,
+            "f1": 0.3859,
+            "pr_auc": 0.4283,
+            "tp": 28019,
+            "fp": 42145,
+            "fn": 47022
+          },
+          "historical_rate": {
+            "precision": 0.1948,
+            "recall": 0.709,
+            "f1": 0.3057,
+            "pr_auc": 0.195,
+            "tp": 53206,
+            "fp": 219860,
+            "fn": 21835
+          },
+          "persistence": {
+            "precision": 0.2426,
+            "recall": 0.2425,
+            "f1": 0.2425,
+            "pr_auc": 0.1839,
+            "tp": 18195,
+            "fp": 56797,
+            "fn": 56846
+          }
+        }
+      },
+      "onset_bins": {
+        "during alert": {
+          "n": 62789,
+          "positives": 20306,
+          "base_rate": 0.3234,
+          "model": {
+            "precision": 0.5904,
+            "recall": 0.7221,
+            "f1": 0.6496,
+            "pr_auc": 0.7426,
+            "tp": 14662,
+            "fp": 10172,
+            "fn": 5644
+          },
+          "since_last_rule": {
+            "precision": 0.6294,
+            "recall": 0.5081,
+            "f1": 0.5623,
+            "pr_auc": 0.666,
+            "tp": 10317,
+            "fp": 6074,
+            "fn": 9989
+          },
+          "historical_rate": {
+            "precision": 0.3588,
+            "recall": 0.7336,
+            "f1": 0.4819,
+            "pr_auc": 0.362,
+            "tp": 14896,
+            "fp": 26623,
+            "fn": 5410
+          },
+          "persistence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.3234,
+            "tp": 0,
+            "fp": 0,
+            "fn": 20306
+          }
+        },
+        "no alert": {
+          "n": 365745,
+          "positives": 55489,
+          "base_rate": 0.1517,
+          "model": {
+            "precision": 0.4003,
+            "recall": 0.6061,
+            "f1": 0.4822,
+            "pr_auc": 0.5247,
+            "tp": 33631,
+            "fp": 50381,
+            "fn": 21858
+          },
+          "since_last_rule": {
+            "precision": 0.3715,
+            "recall": 0.3894,
+            "f1": 0.3802,
+            "pr_auc": 0.4169,
+            "tp": 21609,
+            "fp": 36562,
+            "fn": 33880
+          },
+          "historical_rate": {
+            "precision": 0.1769,
+            "recall": 0.6941,
+            "f1": 0.2819,
+            "pr_auc": 0.1775,
+            "tp": 38516,
+            "fp": 179250,
+            "fn": 16973
+          },
+          "persistence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.1517,
+            "tp": 0,
+            "fp": 0,
+            "fn": 55489
+          }
+        }
+      },
+      "sudden_onset_bins": {
+        "during alert": {
+          "n": 6099,
+          "positives": 912,
+          "base_rate": 0.1495,
+          "model": {
+            "precision": 0.4649,
+            "recall": 0.3191,
+            "f1": 0.3784,
+            "pr_auc": 0.4413,
+            "tp": 291,
+            "fp": 335,
+            "fn": 621
+          },
+          "since_last_rule": {
+            "precision": 0.3492,
+            "recall": 0.3136,
+            "f1": 0.3304,
+            "pr_auc": 0.3461,
+            "tp": 286,
+            "fp": 533,
+            "fn": 626
+          },
+          "historical_rate": {
+            "precision": 0.1642,
+            "recall": 0.455,
+            "f1": 0.2413,
+            "pr_auc": 0.164,
+            "tp": 415,
+            "fp": 2112,
+            "fn": 497
+          },
+          "persistence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.1495,
+            "tp": 0,
+            "fp": 0,
+            "fn": 912
+          }
+        },
+        "no alert": {
+          "n": 82617,
+          "positives": 5508,
+          "base_rate": 0.0667,
+          "model": {
+            "precision": 0.2402,
+            "recall": 0.3237,
+            "f1": 0.2758,
+            "pr_auc": 0.2518,
+            "tp": 1783,
+            "fp": 5639,
+            "fn": 3725
+          },
+          "since_last_rule": {
+            "precision": 0.1555,
+            "recall": 0.2484,
+            "f1": 0.1912,
+            "pr_auc": 0.1816,
+            "tp": 1368,
+            "fp": 7430,
+            "fn": 4140
+          },
+          "historical_rate": {
+            "precision": 0.0796,
+            "recall": 0.5189,
+            "f1": 0.138,
+            "pr_auc": 0.0753,
+            "tp": 2858,
+            "fp": 33056,
+            "fn": 2650
+          },
+          "persistence": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "pr_auc": 0.0667,
+            "tp": 0,
+            "fp": 0,
+            "fn": 5508
+          }
+        }
+      }
+    }
+  },
+  "primary_by_cause_group": {
+    "disabled train": {
+      "n": 41185,
+      "positives": 15281,
+      "base_rate": 0.371,
+      "model": {
+        "precision": 0.5999,
+        "recall": 0.7589,
+        "f1": 0.6701,
+        "pr_auc": 0.7701,
+        "tp": 11597,
+        "fp": 7733,
+        "fn": 3684
+      },
+      "since_last_rule": {
+        "precision": 0.6878,
+        "recall": 0.4855,
+        "f1": 0.5692,
+        "pr_auc": 0.6956,
+        "tp": 7419,
+        "fp": 3368,
+        "fn": 7862
+      },
+      "historical_rate": {
+        "precision": 0.4046,
+        "recall": 0.7847,
+        "f1": 0.5339,
+        "pr_auc": 0.4175,
+        "tp": 11991,
+        "fp": 17647,
+        "fn": 3290
+      }
+    },
+    "infrastructure": {
+      "n": 25879,
+      "positives": 10788,
+      "base_rate": 0.4169,
+      "model": {
+        "precision": 0.6342,
+        "recall": 0.8057,
+        "f1": 0.7098,
+        "pr_auc": 0.8097,
+        "tp": 8692,
+        "fp": 5013,
+        "fn": 2096
+      },
+      "since_last_rule": {
+        "precision": 0.726,
+        "recall": 0.5194,
+        "f1": 0.6055,
+        "pr_auc": 0.7399,
+        "tp": 5603,
+        "fp": 2115,
+        "fn": 5185
+      },
+      "historical_rate": {
+        "precision": 0.4656,
+        "recall": 0.7858,
+        "f1": 0.5847,
+        "pr_auc": 0.4831,
+        "tp": 8477,
+        "fp": 9729,
+        "fn": 2311
+      }
+    },
+    "medical emergency": {
+      "n": 9515,
+      "positives": 3293,
+      "base_rate": 0.3461,
+      "model": {
+        "precision": 0.6159,
+        "recall": 0.7431,
+        "f1": 0.6735,
+        "pr_auc": 0.77,
+        "tp": 2447,
+        "fp": 1526,
+        "fn": 846
+      },
+      "since_last_rule": {
+        "precision": 0.6822,
+        "recall": 0.5099,
+        "f1": 0.5836,
+        "pr_auc": 0.6917,
+        "tp": 1679,
+        "fp": 782,
+        "fn": 1614
+      },
+      "historical_rate": {
+        "precision": 0.3754,
+        "recall": 0.631,
+        "f1": 0.4707,
+        "pr_auc": 0.371,
+        "tp": 2078,
+        "fp": 3458,
+        "fn": 1215
+      }
+    },
+    "police / fire": {
+      "n": 8332,
+      "positives": 2643,
+      "base_rate": 0.3172,
+      "model": {
+        "precision": 0.5635,
+        "recall": 0.6818,
+        "f1": 0.617,
+        "pr_auc": 0.7103,
+        "tp": 1802,
+        "fp": 1396,
+        "fn": 841
+      },
+      "since_last_rule": {
+        "precision": 0.6306,
+        "recall": 0.476,
+        "f1": 0.5425,
+        "pr_auc": 0.6495,
+        "tp": 1258,
+        "fp": 737,
+        "fn": 1385
+      },
+      "historical_rate": {
+        "precision": 0.353,
+        "recall": 0.7041,
+        "f1": 0.4702,
+        "pr_auc": 0.3594,
+        "tp": 1861,
+        "fp": 3411,
+        "fn": 782
+      }
+    },
+    "weather": {
+      "n": 3467,
+      "positives": 2733,
+      "base_rate": 0.7883,
+      "model": {
+        "precision": 0.8678,
+        "recall": 0.9199,
+        "f1": 0.8931,
+        "pr_auc": 0.9572,
+        "tp": 2514,
+        "fp": 383,
+        "fn": 219
+      },
+      "since_last_rule": {
+        "precision": 0.9203,
+        "recall": 0.6085,
+        "f1": 0.7326,
+        "pr_auc": 0.9347,
+        "tp": 1663,
+        "fp": 144,
+        "fn": 1070
+      },
+      "historical_rate": {
+        "precision": 0.8185,
+        "recall": 0.7691,
+        "f1": 0.7931,
+        "pr_auc": 0.8474,
+        "tp": 2102,
+        "fp": 466,
+        "fn": 631
+      }
+    },
+    "other / unknown": {
+      "n": 5963,
+      "positives": 2975,
+      "base_rate": 0.4989,
+      "model": {
+        "precision": 0.73,
+        "recall": 0.8659,
+        "f1": 0.7921,
+        "pr_auc": 0.8951,
+        "tp": 2576,
+        "fp": 953,
+        "fn": 399
+      },
+      "since_last_rule": {
+        "precision": 0.8031,
+        "recall": 0.5691,
+        "f1": 0.6661,
+        "pr_auc": 0.8136,
+        "tp": 1693,
+        "fp": 415,
+        "fn": 1282
+      },
+      "historical_rate": {
+        "precision": 0.5435,
+        "recall": 0.8232,
+        "f1": 0.6547,
+        "pr_auc": 0.5506,
+        "tp": 2449,
+        "fp": 2057,
+        "fn": 526
+      }
+    }
+  },
+  "examples": {
+    "most_missed_onsets": [
+      {
+        "alert_id": 1040920,
+        "created": "2026-10-24 07:19",
+        "closed": "2026-10-26 03:00",
+        "live_h": 43.67,
+        "effect_detail": "DELAY",
+        "cause_detail": "SIGNAL_PROBLEM",
+        "cause_group": "infrastructure",
+        "whole_line": true,
+        "stations": [
+          "Braintree",
+          "North Quincy",
+          "Quincy Adams",
+          "Quincy Center",
+          "Wollaston"
+        ],
+        "header": "Red Line Braintree Branch: Delays of about 10 minutes due to a signal problem at Quincy Adams. Trains may stand by at stations.",
+        "header_latest": "Red Line Braintree Branch: Signal maintenance near Quincy Adams is taking place through end of service today, October 25, to improve reliability. Riders may experience longer than usual wait times during this work.",
+        "first_day": 20261024,
+        "last_day": 20261025,
+        "bins": 3146,
+        "stations_matched": 22,
+        "gap_bins": 543,
+        "caught": 269,
+        "recall": 0.4954,
+        "onset_gap_bins": 355,
+        "missed_onsets": 154,
+        "onset_recall": 0.5662,
+        "kendall_gap_bins": 36,
+        "kendall_caught": 18,
+        "kendall_recall": 0.5
+      },
+      {
+        "alert_id": 683381,
+        "created": "2025-12-09 13:07",
+        "closed": "2025-12-10 00:24",
+        "live_h": 11.28,
+        "effect_detail": "DELAY",
+        "cause_detail": "SIGNAL_PROBLEM",
+        "cause_group": "infrastructure",
+        "whole_line": true,
+        "stations": [],
+        "header": "Red Line: Delays of about 10 minutes while personnel address a signal issue at Charles/MGH. Trains may stand by at stations.",
+        "header_latest": "Red Line: Delays of about 10 minutes while personnel address a signal issue at Charles/MGH. Trains may stand by at stations.",
+        "first_day": 20251209,
+        "last_day": 20251209,
+        "bins": 984,
+        "stations_matched": 22,
+        "gap_bins": 394,
+        "caught": 315,
+        "recall": 0.7995,
+        "onset_gap_bins": 239,
+        "missed_onsets": 62,
+        "onset_recall": 0.7406,
+        "kendall_gap_bins": 21,
+        "kendall_caught": 20,
+        "kendall_recall": 0.9524
+      },
+      {
+        "alert_id": 1042538,
+        "created": "2026-10-31 15:30",
+        "closed": "2026-10-31 21:53",
+        "live_h": 6.38,
+        "effect_detail": "DELAY",
+        "cause_detail": "DISABLED_TRAIN",
+        "cause_group": "disabled train",
+        "whole_line": true,
+        "stations": [],
+        "header": "Red Line: Delays of about 15 minutes due to a disabled train at Park Street. Trains may stand by at stations.",
+        "header_latest": "Red Line: Delays of about 25 minutes due to an earlier disabled train at Kendall/MIT. Service is proceeding.",
+        "first_day": 20261031,
+        "last_day": 20261031,
+        "bins": 574,
+        "stations_matched": 22,
+        "gap_bins": 144,
+        "caught": 72,
+        "recall": 0.5,
+        "onset_gap_bins": 102,
+        "missed_onsets": 57,
+        "onset_recall": 0.4412,
+        "kendall_gap_bins": 7,
+        "kendall_caught": 4,
+        "kendall_recall": 0.5714
+      },
+      {
+        "alert_id": 1035687,
+        "created": "2026-09-29 19:59",
+        "closed": "2026-09-30 03:00",
+        "live_h": 7.01,
+        "effect_detail": "DELAY",
+        "cause_detail": "DISABLED_TRAIN",
+        "cause_group": "disabled train",
+        "whole_line": true,
+        "stations": [],
+        "header": "Red Line: Delays of about 15 minutes while crews remove a disabled train from service at Broadway.",
+        "header_latest": "Red Line: Delays of about 15 minutes while crews remove a disabled train from service at Broadway.",
+        "first_day": 20260929,
+        "last_day": 20260929,
+        "bins": 493,
+        "stations_matched": 22,
+        "gap_bins": 157,
+        "caught": 73,
+        "recall": 0.465,
+        "onset_gap_bins": 99,
+        "missed_onsets": 56,
+        "onset_recall": 0.4343,
+        "kendall_gap_bins": 10,
+        "kendall_caught": 4,
+        "kendall_recall": 0.4
+      },
+      {
+        "alert_id": 1038248,
+        "created": "2026-10-11 19:23",
+        "closed": "2026-10-11 23:56",
+        "live_h": 4.55,
+        "effect_detail": "DELAY",
+        "cause_detail": "POLICE_ACTIVITY",
+        "cause_group": "police / fire",
+        "whole_line": true,
+        "stations": [],
+        "header": "Red Line: Delays of about 15 minutes due to police activity at Kendall/MIT.",
+        "header_latest": "Red Line: Delays of about 15 minutes due to police activity at Kendall/MIT.",
+        "first_day": 20261011,
+        "last_day": 20261011,
+        "bins": 451,
+        "stations_matched": 22,
+        "gap_bins": 69,
+        "caught": 17,
+        "recall": 0.2464,
+        "onset_gap_bins": 56,
+        "missed_onsets": 42,
+        "onset_recall": 0.25,
+        "kendall_gap_bins": 4,
+        "kendall_caught": 0,
+        "kendall_recall": 0.0
+      }
+    ],
+    "most_kendall_gap_bins": [
+      {
+        "alert_id": 691316,
+        "created": "2026-01-26 06:16",
+        "closed": "2026-01-27 00:59",
+        "live_h": 18.72,
+        "effect_detail": "DELAY",
+        "cause_detail": "SNOW",
+        "cause_group": "other / unknown",
+        "whole_line": true,
+        "stations": [
+          "Braintree",
+          "North Quincy",
+          "Quincy Adams",
+          "Quincy Center",
+          "Wollaston"
+        ],
+        "header": "Red Line Braintree Branch: Delays of up to 20 minutes due to a signal issue at Braintree.",
+        "header_latest": "Red Line: Delays of more than 30 minutes due to snow conditions. Trains may stand by at stations.",
+        "first_day": 20260126,
+        "last_day": 20260126,
+        "bins": 1589,
+        "stations_matched": 22,
+        "gap_bins": 1498,
+        "caught": 1468,
+        "recall": 0.98,
+        "onset_gap_bins": 95,
+        "missed_onsets": 4,
+        "onset_recall": 0.9579,
+        "kendall_gap_bins": 76,
+        "kendall_caught": 76,
+        "kendall_recall": 1.0
+      },
+      {
+        "alert_id": 691623,
+        "created": "2026-01-27 06:23",
+        "closed": "2026-01-28 01:29",
+        "live_h": 19.11,
+        "effect_detail": "DELAY",
+        "cause_detail": "DISABLED_TRAIN",
+        "cause_group": "disabled train",
+        "whole_line": true,
+        "stations": [],
+        "header": "Red Line: Delays of about 20 minutes due to a disabled train at Park Street. Trains may stand by at stations.",
+        "header_latest": "Red Line: Delays of about 15 minutes after multiple disabled trains were removed from service.",
+        "first_day": 20260127,
+        "last_day": 20260127,
+        "bins": 1596,
+        "stations_matched": 22,
+        "gap_bins": 1400,
+        "caught": 1343,
+        "recall": 0.9593,
+        "onset_gap_bins": 166,
+        "missed_onsets": 17,
+        "onset_recall": 0.8976,
+        "kendall_gap_bins": 76,
+        "kendall_caught": 75,
+        "kendall_recall": 0.9868
+      },
+      {
+        "alert_id": 692103,
+        "created": "2026-01-28 05:27",
+        "closed": "2026-01-29 02:54",
+        "live_h": 21.45,
+        "effect_detail": "DELAY",
+        "cause_detail": "WEATHER",
+        "cause_group": "weather",
+        "whole_line": true,
+        "stations": [],
+        "header": "Red Line Ashmont Branch: Delays of about 30 minutes due to a disabled train at Ashmont. Trains may stand by at stations.",
+        "header_latest": "Red Line Update: Due to lingering impacts of the recent winter storm, the Red Line will be running with reduced service. Riders may experience longer wait times.",
+        "first_day": 20260128,
+        "last_day": 20260128,
+        "bins": 1582,
+        "stations_matched": 22,
+        "gap_bins": 1404,
+        "caught": 1326,
+        "recall": 0.9444,
+        "onset_gap_bins": 132,
+        "missed_onsets": 10,
+        "onset_recall": 0.9242,
+        "kendall_gap_bins": 74,
+        "kendall_caught": 74,
+        "kendall_recall": 1.0
+      }
+    ]
+  },
+  "worst_10_days": [
+    {
+      "service_date": 20260126,
+      "base_rate": 0.9347,
+      "alerts_live": 1,
+      "alerts": [
+        {
+          "created": "2026-01-26 06:16",
+          "live_h": 18.72,
+          "cause_group": "other / unknown",
+          "header": "Red Line Braintree Branch: Delays of up to 20 minutes due to a signal issue at Braintree."
+        }
+      ]
+    },
+    {
+      "service_date": 20260128,
+      "base_rate": 0.8875,
+      "alerts_live": 4,
+      "alerts": [
+        {
+          "created": "2026-01-28 05:27",
+          "live_h": 21.45,
+          "cause_group": "weather",
+          "header": "Red Line Ashmont Branch: Delays of about 30 minutes due to a disabled train at Ashmont. Trains may stand by at stations."
+        },
+        {
+          "created": "2026-01-28 06:05",
+          "live_h": 2.45,
+          "cause_group": "infrastructure",
+          "header": "Red Line Ashmont Branch: Service in both directions between JFK/UMass and Ashmont is running with single track operation due to an earlier disabled train at Ashmont. All trains are running on the northbound track. Riders may experience longer wait times."
+        },
+        {
+          "created": "2026-01-28 16:32",
+          "live_h": 3.9,
+          "cause_group": "disabled train",
+          "header": "Red Line: Delays of about 15 minutes due to a disabled train at Davis."
+        },
+        {
+          "created": "2026-01-28 21:51",
+          "live_h": 0.35,
+          "cause_group": "disabled train",
+          "header": "Red Line: Delays of about 15 minutes due to a disabled train with a propulsion problem at Braintree that was removed from service."
+        }
+      ]
+    },
+    {
+      "service_date": 20260127,
+      "base_rate": 0.8679,
+      "alerts_live": 4,
+      "alerts": [
+        {
+          "created": "2026-01-27 06:23",
+          "live_h": 19.11,
+          "cause_group": "disabled train",
+          "header": "Red Line: Delays of about 20 minutes due to a disabled train at Park Street. Trains may stand by at stations."
+        },
+        {
+          "created": "2026-01-27 21:35",
+          "live_h": 0.29,
+          "cause_group": "disabled train",
+          "header": "Red Line: Delays of about 10 minutes due to a disabled train at Braintree."
+        },
+        {
+          "created": "2026-01-27 23:22",
+          "live_h": 2.08,
+          "cause_group": "medical emergency",
+          "header": "Red Line: Delays of about 10 minutes due to a medical emergency at Alewife. Transit Police is on scene. Trains may stand by at stations."
+        },
+        {
+          "created": "2026-01-28 01:04",
+          "live_h": 1.82,
+          "cause_group": "disabled train",
+          "header": "Red Line: Delays of about 15 minutes due to a disabled train at Davis. Trains may stand by at stations."
+        }
+      ]
+    },
+    {
+      "service_date": 20260129,
+      "base_rate": 0.7296,
+      "alerts_live": 2,
+      "alerts": [
+        {
+          "created": "2026-01-29 06:16",
+          "live_h": 20.62,
+          "cause_group": "weather",
+          "header": "Red Line: Due to lingering impacts of the recent winter storm, the Red Line will be running with reduced service. Riders may experience longer wait times."
+        },
+        {
+          "created": "2026-01-29 16:57",
+          "live_h": 1.62,
+          "cause_group": "disabled train",
+          "header": "Red Line: Delays of about 15 minutes after a disabled train is removed from service at Andrew."
+        }
+      ]
+    },
+    {
+      "service_date": 20260223,
+      "base_rate": 0.7153,
+      "alerts_live": 1,
+      "alerts": [
+        {
+          "created": "2026-02-23 05:49",
+          "live_h": 19.91,
+          "cause_group": "infrastructure",
+          "header": "Red Line Braintree Branch: Delays of about 15 minutes due to a signal problem at Braintree."
+        }
+      ]
+    },
+    {
+      "service_date": 20260130,
+      "base_rate": 0.5275,
+      "alerts_live": 2,
+      "alerts": [
+        {
+          "created": "2026-01-30 07:23",
+          "live_h": 1.35,
+          "cause_group": "disabled train",
+          "header": "Red Line: Delays of about 15 minutes due to a disabled train at Central. Trains may stand by at stations."
+        },
+        {
+          "created": "2026-01-30 10:49",
+          "live_h": 1.62,
+          "cause_group": "disabled train",
+          "header": "Red Line: Delays of about 15 minutes due to a disabled train at Park Street. Trains may stand by at stations."
+        }
+      ]
+    },
+    {
+      "service_date": 20260310,
+      "base_rate": 0.5003,
+      "alerts_live": 2,
+      "alerts": [
+        {
+          "created": "2026-03-10 07:30",
+          "live_h": 1.44,
+          "cause_group": "infrastructure",
+          "header": "Red Line: Delays of up to 15 minutes due to signal problem near Central. Trains are being asked to stand by at stations."
+        },
+        {
+          "created": "2026-03-10 08:56",
+          "live_h": 16.05,
+          "cause_group": "infrastructure",
+          "header": "Red Line: Delays of up to 25 minutes due to signal problem near Central. Trains are being asked to stand by at stations."
+        }
+      ]
+    },
+    {
+      "service_date": 20251216,
+      "base_rate": 0.4563,
+      "alerts_live": 6,
+      "alerts": [
+        {
+          "created": "2025-12-16 06:24",
+          "live_h": 0.53,
+          "cause_group": "disabled train",
+          "header": "Red Line: Delays of about 15 minutes due to a disabled train at Park Street. Trains may stand by at stations."
+        },
+        {
+          "created": "2025-12-16 07:23",
+          "live_h": 1.87,
+          "cause_group": "disabled train",
+          "header": "Red Line: Delays of about 15 minutes due to a disabled train at Harvard Square. Trains may stand by at stations."
+        },
+        {
+          "created": "2025-12-16 09:57",
+          "live_h": 0.95,
+          "cause_group": "infrastructure",
+          "header": "Red Line: Delays of about 15 minutes due to a power problem between Alewife and Porter Square. Trains may stand by at stations."
+        },
+        {
+          "created": "2025-12-16 10:54",
+          "live_h": 1.6,
+          "cause_group": "infrastructure",
+          "header": "Red Line: Trains are operating on the northbound track between Alewife and Harvard due to an ongoing track problem at Harvard. Riders may experience delays while personnel work to address the issue."
+        },
+        {
+          "created": "2025-12-16 12:39",
+          "live_h": 0.28,
+          "cause_group": "infrastructure",
+          "header": "Red Line: Normal service between Alewife and Harvard has resumed. Please expect residual delays of about 15 minutes due to earlier track work at Harvard."
+        },
+        {
+          "created": "2025-12-16 15:24",
+          "live_h": 0.24,
+          "cause_group": "disabled train",
+          "header": "Red Line Braintree Branch: Delays of about 15 minutes due to a disabled train at Quincy Center. Trains may stand by at stations."
+        }
+      ]
+    },
+    {
+      "service_date": 20260125,
+      "base_rate": 0.4346,
+      "alerts_live": 4,
+      "alerts": [
+        {
+          "created": "2026-01-25 11:03",
+          "live_h": 0.77,
+          "cause_group": "disabled train",
+          "header": "Red Line Ashmont Branch: Delays of about 10 minutes due to a disabled train at Savin Hill. Trains may stand by at stations."
+        },
+        {
+          "created": "2026-01-25 11:31",
+          "live_h": 0.45,
+          "cause_group": "disabled train",
+          "header": "Red Line Braintree Branch: Delays of about 15 minutes due to a disabled train at Quincy Center. Trains may stand by at stations."
+        },
+        {
+          "created": "2026-01-25 16:13",
+          "live_h": 3.85,
+          "cause_group": "infrastructure",
+          "header": "Red Line Ashmont Branch: Delays of about 20 minutes due to a switch problem at Ashmont. Trains may stand by at stations."
+        },
+        {
+          "created": "2026-01-25 19:30",
+          "live_h": 5.23,
+          "cause_group": "infrastructure",
+          "header": "Red Line Ashmont Branch: All train service between Ashmont and JFK/UMass will operate with shuttle trains due to an obstruction on the tracks at JFK/UMass. Ashmont Branch riders will have to transfer at JFK for continued service toward Alewife."
+        }
+      ]
+    },
+    {
+      "service_date": 20260202,
+      "base_rate": 0.4331,
+      "alerts_live": 3,
+      "alerts": [
+        {
+          "created": "2026-02-02 09:35",
+          "live_h": 0.42,
+          "cause_group": "disabled train",
+          "header": "Red Line Braintree Branch: Delays of about 15 minutes due to a disabled train at Wollaston. Trains may stand by at stations."
+        },
+        {
+          "created": "2026-02-02 11:13",
+          "live_h": 0.06,
+          "cause_group": "disabled train",
+          "header": "Red Line: Delays of about 10 minutes due to a disabled train at Downtown Crossing. Trains may stand by at stations."
+        },
+        {
+          "created": "2026-02-02 17:47",
+          "live_h": 1.24,
+          "cause_group": "police / fire",
+          "header": "Red Line: Delays of about 10 minutes due to police activity at Downtown Crossing. Transit Police is responding. Trains may stand by at stations."
+        }
+      ]
+    }
+  ]
+}

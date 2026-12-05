@@ -1,0 +1,23 @@
+# secrets
+.env
+*.key
+
+# raw data (re-create with the download scripts); processed data except the two evaluation files
+data/raw/
+data/processed/*
+!data/processed/dataset.parquet
+!data/processed/test_predictions_main.parquet
+*.part
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# trained models (re-create with python -m src.train)
+models/

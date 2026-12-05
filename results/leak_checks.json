@@ -1,0 +1,30 @@
+{
+  "split_date_ranges": {
+    "test": {
+      "min": 20251201,
+      "max": 20261130
+    },
+    "train": {
+      "min": 20240101,
+      "max": 20250531
+    },
+    "val": {
+      "min": 20250601,
+      "max": 20251130
+    }
+  },
+  "splits_chronological_and_disjoint": true,
+  "weather_rows_after_bin_start": 0,
+  "weather_values_missing_rows": 83,
+  "forbidden_columns_in_features": {
+    "full": [],
+    "nolag": []
+  },
+  "future_truncation": {
+    "days_sampled": 40,
+    "station_dir_rows_compared": 1543,
+    "mismatches": []
+  },
+  "fit_on_train_only": "Scalers, imputers, encoders and the historical-rate table are fitted inside src.train on the training split only; thresholds are chosen on validation.",
+  "all_passed": true
+}

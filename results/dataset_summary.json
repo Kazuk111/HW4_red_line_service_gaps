@@ -1,0 +1,20 @@
+{
+  "grid_bins": 1600630,
+  "excluded_no_departures_that_day": 3044,
+  "excluded_before_first_or_after_last_departure": 7877,
+  "excluded_line_wide_no_departures": 185,
+  "bins_with_no_departure_kept": 10986,
+  "of_which_labelled_1": 9660,
+  "rows": 1589524,
+  "empty_lamp_dates_excluded": 33,
+  "weather_missing_rows": 83,
+  "rows_by_split": {
+    "train": 756962,
+    "test": 555862,
+    "val": 276700
+  },
+  "positive_rate_dev": {
+    "train": 0.1336,
+    "val": 0.1997
+  }
+}

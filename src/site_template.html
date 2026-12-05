@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Line Service Gaps</title>
+<meta name="description" content="Predicting long waits on the MBTA Red Line, station by station and half hour by half hour, evaluated on a later year than it was trained on.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">MBTA Red Line · machine-learning case study</p>
+  <h1>Is a long wait coming? Predicting Red Line service gaps</h1>
+  <p class="lede">For every Red Line station, direction and {{bin_min}}-minute window, a model predicts at the start of
+    the window whether riders will face a <strong>service gap</strong>: a wait of at least {{ratio_k}}× the planned
+    headway and at least {{excess_min}} minutes longer than planned. It was trained on {{train_range}}, tuned on
+    {{val_range}}, and scored once on the following year, {{test_range}}.</p>
+  {{byline}}
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <a href="#summary">Summary</a>
+  <a href="#question">Question</a>
+  <a href="#data">Data</a>
+  <a href="#label">Label</a>
+  <a href="#features">Features</a>
+  <a href="#evaluation">Evaluation</a>
+  <a href="#results">Results</a>
+  <a href="#kendall">Kendall/MIT</a>
+  <a href="#line">Along the line</a>
+  <a href="#failures">Failures</a>
+  <a href="#data-quality">Data quality</a>
+  <a href="#errors">Errors</a>
+  <a href="#conclusions">Conclusions</a>
+  <a href="#limitations">Limitations</a>
+  <a href="#reproduce">Reproduce</a>
+</nav>
+
+<main>
+<section id="summary">
+  <h2>Summary</h2>
+  <div class="tiles">
+    <div class="tile">
+      <p class="tile-value">{{test_prauc}}</p>
+      <p class="tile-label">Test PR-AUC of the selected model. Best non-AI baseline: {{rule_prauc}}. No skill:
+        {{test_base_d3}}.</p>
+    </div>
+    <div class="tile">
+      <p class="tile-value">{{test_f1}}</p>
+      <p class="tile-label">Test F1 at the threshold fixed on validation (precision {{test_prec}}, recall
+        {{test_recall}}). Best baseline: {{rule_f1}}.</p>
+    </div>
+    <div class="tile">
+      <p class="tile-value">{{k_prauc}}</p>
+      <p class="tile-label">Test PR-AUC at Kendall/MIT, close to the whole line. Best baseline there:
+        {{k_rule_prauc}}.</p>
+    </div>
+  </div>
+  <ul class="findings">
+    <li>A gradient-boosting model beats every non-AI baseline in the test year, including on windows where no gap
+      is under way yet when the window starts (PR-AUC {{sub_prauc}} vs {{sub_rule_prauc}}).</li>
+    <li>Most of its skill comes from what happened on the line just before the window. Without those features, the
+      best test PR-AUC is {{nolag_best}}.</li>
+    <li>It struggles with gaps that start suddenly while the line is calm (recall {{sudden_recall}}), on weekends
+      (recall {{weekend_recall}} vs {{weekday_recall}} on weekdays) and late at night ({{late_recall}}).</li>
+    <li>Snowstorms are not the hard case. When the whole line is disrupted, the recent-operations features carry the
+      signal: on days with at least {{heavy_snow_cm}} cm of snow, recall was {{heavy_recall}}.</li>
+    <li>Only {{alert_gap_share}} of gap windows coincided with an unplanned MBTA disruption alert. Most gaps the
+      model misses were never announced as incidents.</li>
+  </ul>
+</section>
+
+<section id="question">
+  <h2>The question</h2>
+  <p>On a frequent subway line, riders do not plan around the timetable. They walk to the platform and expect a
+    train within a few minutes. What hurts is the occasional much longer wait. A warning such as “expect a long wait
+    at Kendall/MIT southbound in the next half hour” would let a rider leave earlier, take a bus, or simply know what
+    to expect. An operations team could use the same signal to see where trouble is building.</p>
+  <p>This project asks whether such a warning can be made from information available at the start of each
+    {{bin_min}}-minute window, and whether it beats simple rules that need no machine learning. The first phase
+    covers the whole Red Line. The second looks closely at Kendall/MIT, by direction and time of day, and at where
+    and why the model fails.</p>
+  <p><strong>Why machine learning?</strong> The problem can be handled without it. A simple rule can watch the
+    minutes since the last train and warn when the wait grows too long; that rule is the strongest of our non-AI
+    baselines. But it looks at one signal, with one threshold for the whole line. Whether a gap is coming depends on
+    many signals together: station and direction, time of day, the schedule, the weather, and what has just happened
+    at this station and along the line. A model learns from the training period how much each signal matters, instead
+    of a person setting thresholds by hand. The test year shows the gain: PR-AUC {{test_prauc}} against
+    {{rule_prauc}} for the best rule, and {{sub_prauc}} against {{sub_rule_prauc}} on windows where no gap is under way
+    yet. Machine learning does not see incidents coming, though (see <a href="#failures">Where the model
+    fails</a>).</p>
+</section>
+
+<section id="data">
+  <h2>Data</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>Data sources. Raw data is not stored in the repository; scripts download it.</caption>
+      <thead><tr><th scope="col">Source</th><th scope="col">Used for</th><th scope="col">Terms</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://performancedata.mbta.com">MBTA LAMP</a> subway performance files
+            (<a href="{{url_lamp_index}}">file index</a>)</th>
+          <td>When each train actually departed each stop</td>
+          <td><a href="{{url_license}}">MassDOT Developers License Agreement</a></td></tr>
+        <tr><th scope="row">MBTA GTFS schedule archive (via LAMP, one file per year and table:
+            <code>{{url_gtfs}}/&lt;year&gt;/&lt;table&gt;.parquet</code>)</th>
+          <td>Planned departures and planned headway</td>
+          <td><a href="{{url_license}}">MassDOT Developers License Agreement</a></td></tr>
+        <tr><th scope="row"><a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a> historical weather</th>
+          <td>Hourly Boston weather</td><td>CC BY 4.0</td></tr>
+        <tr><th scope="row">MBTA LAMP service-alert archive (<a href="{{url_alerts}}">one Parquet file</a>)</th>
+          <td>Explaining failures after the fact (never a model input)</td>
+          <td><a href="{{url_license}}">MassDOT Developers License Agreement</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The period is {{data_range}}: {{rows_total}} labelled windows (one per station, direction and
+    {{bin_min}}-minute window with planned service). Missing data is never treated as “no gap”. The
+    {{empty_days}} days whose LAMP file is empty or missing were dropped, and {{excluded_bins}} windows that could not be observed
+    (no train at that station and direction all day, before the first or after the last train, or a line-wide feed
+    outage) were excluded.</p>
+</section>
+
+<section id="label">
+  <h2>What counts as a service gap</h2>
+  <div class="callout">
+    <p>A window is labelled <strong>gap</strong> if a train leaving the station in that direction during the window
+      ended a wait of at least <strong>{{ratio_k}}× the planned headway</strong> and at least
+      <strong>{{excess_min}} minutes longer than planned</strong>. The planned headway comes from the published
+      schedule.</p>
+  </div>
+  <ul>
+    <li>Both conditions are needed. A ratio alone would flag delays of only a few minutes at rush hour; an excess alone would
+      flag normal late-evening waits.</li>
+    <li>If service was planned but no train left during the window, the window counts as a gap when it lies inside a
+      qualifying wait. Otherwise the worst disruptions would drop out of the data. This applied to {{no_dep_kept}}
+      windows, {{no_dep_pos}} of them gaps.</li>
+    <li>Why waits and not travel times: in {{eda_month}} (inside the training period, the only month used to design
+      the label), the gap label flagged {{eda_a_share}} of windows and {{eda_a_kendall}} at Kendall/MIT. A label
+      based on slower-than-usual travel between stations flagged {{eda_b_share}} and {{eda_b_kendall}}. The two
+      labels barely overlap (Jaccard {{eda_jaccard}}). Riders feel the wait on the platform.</li>
+  </ul>
+</section>
+
+<section id="features">
+  <h2>What the model knows at the start of a window</h2>
+  <ul>
+    <li><strong>Calendar:</strong> station and direction, time of day, day of week, month, holiday.</li>
+    <li><strong>Schedule</strong> (published in advance): planned headway and planned number of departures in the
+      window.</li>
+    <li><strong>Weather</strong> at the last hour at or before the window start: temperature, precipitation, rain,
+      snowfall, snow depth, wind, plus recent precipitation and snowfall totals.</li>
+    <li><strong>Recent operations</strong>, strictly before the window starts: whether this station and direction had
+      a gap in the previous half hour or hour, minutes since the last train (also divided by the planned headway),
+      departures in the last half hour, the longest recent wait relative to plan, and how much of the whole line had
+      gaps or fewer trains than planned in the last half hour.</li>
+  </ul>
+  <p>That is {{n_features}} features in total, or {{n_features_nolag}} without the recent-operations group. The
+    smaller set needs no live train data and is reported as an ablation.</p>
+</section>
+
+<section id="evaluation">
+  <h2>How it was evaluated</h2>
+
+  <h3>Split by time, not at random</h3>
+  <div class="table-wrap">
+    <table class="num split">
+      <caption>Chronological split. Every test day lies after every training and validation day.</caption>
+      <thead><tr><th scope="col">Part</th><th scope="col">Dates</th><th scope="col">Windows</th><th scope="col">Gap rate</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Train</th><td>{{train_range}}</td><td>{{train_rows}}</td><td>{{train_base}}</td></tr>
+        <tr><th scope="row">Validation</th><td>{{val_range}}</td><td>{{val_rows}}</td><td>{{val_base}}</td></tr>
+        <tr><th scope="row">Test (scored once)</th><td>{{test_range}}</td><td>{{test_rows}}</td><td>{{test_base}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <div class="fig"><img src="figures/monthly_overview.png" alt="Two line charts by month. Top: the share of windows with a service gap, low in early training months, rising late in the training period, highest in the winter of the test year. Bottom: planned weekday departures, rising during the training period and staying higher afterwards. Validation and test periods are shaded." loading="lazy"></div>
+    <figcaption>Gap rate and planned weekday service by month. The split boundaries are the dashed lines.</figcaption>
+  </figure>
+  <p><strong>Why a random split would leak.</strong> Gaps come in runs: in the test year, {{cont_share}} of gap
+    windows directly follow another gap window at the same station and direction. With a random split, the windows
+    just before and after a test window would mostly be in the training data, and the recent-operations features of
+    one window describe its neighbour's outcome. The model would partly recognise incidents it had already seen. A
+    random split would also train on the future (a later storm teaching the model about an earlier one) and mix
+    service levels from before and after the schedule change shown above. Splitting by date keeps every test day in
+    the future of every training day. We did not train a random-split model, so we do not claim how much better it
+    would have looked.</p>
+
+  <h3>Baselines a transit agency could use without machine learning</h3>
+  <ul>
+    <li><strong>Always “no gap”.</strong></li>
+    <li><strong>Historical gap rate:</strong> the training-period gap rate for that time of day and day of week
+      (across all stations).</li>
+    <li><strong>Persistence:</strong> warn if this station and direction had a gap in the previous half hour.</li>
+    <li><strong>Gap already in progress:</strong> warn if, at the window start, the time since the last train already
+      meets the gap definition.</li>
+    <li><strong>Minutes since the last train:</strong> warn when minutes since the last train divided by the planned
+      headway passes a threshold chosen on validation. This turned out to be the strongest baseline.</li>
+  </ul>
+
+  <h3>Models and how they were chosen</h3>
+  <p>Logistic regression and gradient-boosted trees (scikit-learn HistGradientBoosting), each with and without the
+    recent-operations features. Models were fitted on the training period only. Settings were chosen by validation
+    PR-AUC, and the decision threshold by the best F1 on validation (selected model: {{threshold}}). Models were not
+    refitted on training plus validation, so the threshold stays matched to the model it was tuned for. The test year
+    was scored exactly once, on {{evaluated_date}}, with everything frozen.</p>
+  <p><strong>Why gradient boosting rather than logistic regression.</strong> Logistic regression is the simpler
+    model. Each input adds a fixed amount to the log-odds of a gap, so its behaviour is easy to inspect and explain,
+    but it captures only effects that are built into the inputs, such as minutes since the last train divided by the
+    planned headway. Gradient-boosted trees can learn non-linear effects and combinations by themselves (for example,
+    that the same wait can mean more at one station or time of day than at another), and they handle missing values
+    directly. The cost is a model that is harder to explain and has more settings to tune. Gradient boosting scored
+    higher on validation (PR-AUC {{val_prauc}} vs {{val_lr_prauc}}), so it was selected, and the test year kept the
+    order ({{test_prauc}} vs {{lr_prauc}}). The difference is small: where a model must be explained to operators,
+    logistic regression would give up little. We did not try other model families such as neural networks.</p>
+
+  <h3>Class imbalance</h3>
+  <p>Gaps are the minority class: {{train_base}} of training windows, {{val_base}} of validation and {{test_base}} of
+    test. Accuracy is therefore misleading. Always predicting “no gap” scores {{test_always_acc}} accuracy on the test
+    year, higher than the selected model's {{test_model_acc}}. The page reports <strong>PR-AUC</strong> (computed as average
+    precision) as the main metric (a model with no skill scores the gap rate), precision, recall and F1 at the validation threshold, and
+    ROC-AUC for reference. Both model families were also trained with balanced class weights. Validation preferred no
+    reweighting for the selected model (PR-AUC {{val_hgb_none}} vs {{val_hgb_bal}}), so the precision–recall
+    trade-off is set by the threshold instead.</p>
+
+  <h3>Leakage checks</h3>
+  <ul>
+    <li>The three periods are in date order and do not overlap.</li>
+    <li>Weather values dated after the window start: {{weather_after}}.</li>
+    <li>No outcome or identifier columns among the model inputs.</li>
+    <li>Future-truncation test: for {{trunc_days}} random training days, the recent-operations features were
+      recomputed after deleting every departure from the window start onward. Mismatches: {{trunc_mismatch}}
+      across {{trunc_rows}} station-direction rows.</li>
+    <li>Scalers, encoders and the historical-rate table are fitted on the training period only. Unit tests cover the
+      label, non-overlapping splits and the absence of future information.</li>
+  </ul>
+</section>
+
+<section id="results">
+  <h2>Results</h2>
+  {{table_test}}
+  <p>The selected model scored PR-AUC {{val_prauc}} and F1 {{val_f1}} on validation, and {{test_prauc}} and
+    {{test_f1}} on the test year, so it did not degrade on later data. Logistic regression with the same features is
+    close behind ({{lr_prauc}}): most of the gain comes from the features, not the model family. The two models
+    without recent operations score far lower ({{nolag_lr}} and {{nolag_hgb}}). They swapped order between
+    validation ({{val_nolag_lr}} and {{val_nolag_hgb}}) and test, so the difference between them is not reliable.</p>
+  {{table_confusion}}
+  <p>Of {{test_pos}} gap windows in the test year, the model warned for {{test_tp}} and missed {{test_fn}}. It also
+    raised {{test_fp}} false alarms, about {{fp_per_tp}} per correct warning. Whether that trade-off is acceptable
+    depends on the use: a rider app needs few false alarms, an operations dashboard can tolerate more.</p>
+  <h3>Is it only detecting gaps that are already happening?</h3>
+  <p>Partly, which is why the “gap already in progress” and “minutes since the last train” rules are baselines.
+    Restricted to windows where no gap is under way when the window starts, the model still leads:</p>
+  {{table_subset}}
+  <figure>
+    <div class="fig"><img src="figures/test_pr_curves_{{tag}}.png" alt="Precision-recall curves on the test year. The gradient-boosting model with recent operations is at or above every other curve at almost all recall levels; the minutes-since-last-train rule matches it only at low recall." loading="lazy"></div>
+    <figcaption>Precision–recall curves on the test year. Persistence has a single operating point (the dot); the
+      flat line is the gap rate, which is what a model with no skill would score.</figcaption>
+  </figure>
+</section>
+
+<section id="kendall">
+  <h2>Kendall/MIT</h2>
+  {{table_kendall}}
+  <p>Kendall/MIT is neither an easy nor a hard station for the model: by model PR-AUC its northbound side ranks
+    {{k_nb_rank}} and its southbound side {{k_sb_rank}} of {{n_station_dirs}} station-directions. Gaps are more common
+    northbound ({{k_nb_base}} of windows) than southbound ({{k_sb_base}}). On windows with no gap under way at the
+    start, the model still beats the minutes-since-last-train rule in both directions (PR-AUC northbound
+    {{k_nb_nip_model}} vs {{k_nb_nip_rule}}, southbound {{k_sb_nip_model}} vs {{k_sb_nip_rule}}).</p>
+  <figure>
+    <div class="fig"><img src="figures/kendall_time_bands_{{tag}}.png" alt="Kendall/MIT by time of day and direction: gap rate, and PR-AUC of the model and of the minutes-since-last-train rule. The model is above the rule in every band." loading="lazy"></div>
+    <figcaption>Kendall/MIT by time of day: how often gaps happen, and how well the model and the best rule rank
+      them.</figcaption>
+  </figure>
+  <p>Northbound gaps are most common in the {{k_nb_peak_band}} band ({{k_nb_peak_rate}} of windows), southbound in
+    the {{k_sb_peak_band}} band ({{k_sb_peak_rate}}). In both directions recall is lowest in the {{late_band}} band
+    (northbound {{k_nb_late_recall}}, southbound {{k_sb_late_recall}}). Northbound in the {{early_band}} band,
+    precision is only {{k_nb_early_prec}}, so most warnings there are false alarms.</p>
+  <details>
+    <summary>Kendall/MIT by time of day: table</summary>
+    {{table_kendall_bands}}
+  </details>
+  <h3>One ordinary day</h3>
+  <figure>
+    <div class="fig"><img src="figures/kendall_day_example_{{tag}}.png" alt="One weekday at Kendall/MIT, both directions: each train's wait plotted against the gap threshold, with windows shaded as caught gap, missed gap or false alarm." loading="lazy"></div>
+    <figcaption>{{kday_date}} at Kendall/MIT. Each dot is a train's wait; the dashed line is the gap threshold.
+      Shading shows caught gaps, missed gaps and false alarms.</figcaption>
+  </figure>
+  <p>This day was chosen by a rule fixed in advance: the non-holiday weekday, free of data problems, whose number of
+    Kendall/MIT gap windows is closest to the median weekday. Northbound had {{kday_nb_gap_bins}} gap windows: the model
+    caught {{kday_nb_caught}}, missed {{kday_nb_missed}} and raised {{kday_nb_false_alarms}} false alarms. Southbound
+    had {{kday_sb_gap_bins}}: {{kday_sb_caught}} caught, {{kday_sb_missed}} missed, {{kday_sb_false_alarms}} false
+    alarms.</p>
+</section>
+
+<section id="line">
+  <h2>Along the line</h2>
+  <figure>
+    <div class="fig"><img src="figures/test_by_station_{{tag}}.png" alt="Gap rate and model PR-AUC for every station and direction in line order, trunk first, then the Ashmont and Braintree branches, with Kendall/MIT highlighted." loading="lazy"></div>
+    <figcaption>Every station and direction in line order, test year.</figcaption>
+  </figure>
+  <p>Southbound, gaps become more common the further trains have travelled along the trunk, from {{sb_alewife}} of
+    windows at Alewife to {{sb_jfk}} at JFK/UMass. This fits delays building up along the route, but it was not tested
+    directly. Park Street southbound is the exception because of a data problem (below). Northbound trunk stations sit
+    between {{nb_trunk_lo}} and {{nb_trunk_hi}}. Branch stations see fewer gaps: {{nb_branch_lo}}–{{nb_branch_hi}}
+    northbound and {{sb_branch_lo}}–{{sb_branch_hi}} southbound. Part of the trunk's gap rate is structural: Ashmont and
+    Braintree trains share it, and uneven spacing between them creates gaps even when each branch is on time.</p>
+</section>
+
+<section id="failures">
+  <h2>Where the model fails</h2>
+  <figure>
+    <div class="fig"><img src="figures/test_failure_slices_{{tag}}.png" alt="Model recall and precision by gap phase, day type, time of day and daily snowfall, compared with the whole test year. Recall is lower for gaps that start in a new window, on weekends and holidays, and late at night, and highest on heavy snow days." loading="lazy"></div>
+    <figcaption>Recall and precision by slice, all stations, test year. The dashed line is the whole test year.</figcaption>
+  </figure>
+  <h3>Sudden gaps</h3>
+  <p>When a gap continues from the previous window, the model catches it with recall {{cont_recall}}. When it starts
+    in a new window, recall falls to {{onset_recall}}. The hardest case is a gap that starts while no station on the
+    line had a gap in the previous half hour: recall {{sudden_recall}} and precision {{sudden_prec}}. Such windows are
+    common ({{sudden_n}}) but rarely turn into gaps ({{sudden_base}}). Gap starts make up {{all_onset_share}} of all gap
+    windows but {{missed_onset_share}} of the missed ones.</p>
+  <h3>Weekends, holidays and late nights</h3>
+  <p>Recall is {{weekday_recall}} on weekdays, {{weekend_recall}} on weekends and {{holiday_recall}} on holidays. All
+    {{n_low}} days with the lowest recall (among days with at least {{low_min_gaps}} gap windows) were weekend days or
+    holidays; the lowest were {{low1_date}} (recall {{low1_recall}}) and {{low2_date}} ({{low2_recall}}), both holiday
+    Mondays. In the {{late_band}} band recall is {{late_recall}}, against {{other_recall_lo}}–{{other_recall_hi}} in the
+    other bands. Early in the morning ({{early_band}}) precision is lowest, at {{early_prec}}.</p>
+  <h3>Bad weather is the easy case</h3>
+  <p>On the {{heavy_days}} days with at least {{heavy_snow_cm}} cm of snow, {{heavy_base}} of windows had a gap, and the
+    model caught them with recall {{heavy_recall}} and precision {{heavy_prec}}, compared with recall {{nosnow_recall}}
+    on days without snow. At or below {{cold_c}} °C, F1 was {{cold_f1}} against {{all_f1}} overall. The worst day of the
+    year was {{worst_date}}: {{worst_base}} of windows had a gap, after {{worst_prev_snow}} cm of snow the day before
+    and {{worst_snow}} cm that day (low {{worst_tmin}} °C). Recall was {{worst_recall}} and precision {{worst_prec}}.
+    When the whole line is disrupted, the recent-operations features make the prediction easy. The median day had gaps
+    in {{day_median}} of windows ({{n_days}} test days).</p>
+  <details>
+    <summary>All failure slices: table</summary>
+    {{table_failure}}
+  </details>
+  <h3>Were the missed gaps incidents? Checking against MBTA alerts</h3>
+  <p>After the test run, the stored predictions were matched to MBTA's archive of service alerts. Only unplanned Red
+    Line disruption alerts were used (delays, shuttle buses, suspensions, station closures; {{alerts_n}} alerts live in
+    the test year). A window counts as “during an alert” if an alert covering its station was live during the window
+    or up to {{alert_lead_min}} minutes later, because alerts are posted after an incident starts. The matching rules
+    were written down before any match was computed. Alerts are never a model input.</p>
+  <ul>
+    <li>{{alert_bin_share}} of windows and {{alert_gap_share}} of gap windows fall during an alert. During an alert,
+      {{alert_base_in}} of windows have a gap, against {{alert_base_out}} otherwise, so the matching does pick up real
+      disruptions. Still, {{alert_no_gap_share}} of gap windows had no unplanned alert.</li>
+    <li>The model does much better during alerts (PR-AUC {{alert_prauc_in}}, recall {{alert_recall_in}}) than outside
+      them ({{alert_prauc_out}}, {{alert_recall_out}}).</li>
+    <li>{{alert_caught_share}} of caught gap windows fall during an alert, but only {{alert_missed_share}} of missed
+      ones. For missed sudden gaps it is {{alert_missed_sudden_share}}, so {{alert_missed_sudden_none}} of them were
+      never announced as an incident.</li>
+    <li>Even when an incident was announced, the first window of a sudden gap is no easier: recall
+      {{sudden_alert_recall}} with an alert and {{sudden_noalert_recall}} without. A model that only sees the past
+      cannot see an incident coming.</li>
+  </ul>
+  {{table_alerts}}
+  {{table_causes}}
+  {{table_alert_examples}}
+  <p class="note">The first example was live for about {{ex1_hours}} hours over a weekend and its later versions
+    describe signal maintenance, so it is a weak example of a sudden incident. The selection rule favours long alerts;
+    it was kept because it was fixed in advance.</p>
+</section>
+
+<section id="data-quality">
+  <h2>A data problem found along the way</h2>
+  <p>From {{dq_first}}, LAMP's headway value is missing for most Park Street southbound departures
+    ({{dq_days}} test days), although the departures themselves are recorded. The label uses that value, so these
+    windows were almost always labelled “no gap”. Together with one similar day at Quincy Adams northbound,
+    {{dq_rows}} test windows are affected, with a gap rate of only {{dq_base}}.
+    The headline result is kept as scored, and the problem is reported here. Leaving the affected station-days out
+    changes the model's test PR-AUC to {{dq_ex_prauc}} and F1 to {{dq_ex_f1}} (rule PR-AUC {{dq_ex_rule_prauc}}). On
+    unaffected days, Park Street southbound has a gap rate of {{dq_park_base}} and model PR-AUC {{dq_park_prauc}}, in
+    line with neighbouring stations.</p>
+</section>
+
+<section id="errors">
+  <h2>How the code handles errors and unexpected inputs</h2>
+  <p>The pipeline is built to stop with a clear message rather than produce a quietly wrong number.</p>
+  <ul>
+    <li><strong>Downloads.</strong> Requests are retried with increasing waits and fail with a clear message if they
+      still do not succeed; a file that does not exist on the server fails at once. LAMP, GTFS and alert files are
+      checked to be real Parquet files and written under a temporary name first, so an interrupted download never
+      leaves a half-written file.</li>
+    <li><strong>Changed source data.</strong> If MBTA or Open-Meteo changes a file format and a needed column
+      disappears, the code stops and names the missing columns. A Red Line station ID that is not on the known station
+      list also stops the run instead of being dropped silently.</li>
+    <li><strong>Missing data.</strong> Days with empty data files and windows that could not be observed are excluded
+      and counted, never labelled “no gap” (see <a href="#data">Data</a>). The {{weather_missing}} windows whose
+      weather hour was missing are kept: gradient boosting handles a missing value directly, and logistic regression
+      fills in the median and adds a flag that the value was missing.</li>
+    <li><strong>Steps run out of order.</strong> If an input file is missing, the code says which command to run
+      first.</li>
+    <li><strong>Protecting the evaluation.</strong> The test script refuses to overwrite existing test results unless
+      explicitly forced. The metric code rejects scores with missing values, and the threshold search refuses data
+      that contains only one class.</li>
+    <li><strong>This page.</strong> Every number is filled in from the result files and the label definition in the
+      code. The build stops if a number disagrees with the counts it comes from, if a value would be rounded
+      ambiguously, or if a sentence such as “beats every baseline” no longer holds.</li>
+  </ul>
+  <p>Unit tests cover several of these cases: a missing column, an unknown station, a download that is retried, a
+    file missing on the server, a date the archive does not list, and a template value that is missing or unused.
+    Not handled: at prediction time the model assumes the live train data is complete and on time (see
+    <a href="#limitations">Limitations</a>).</p>
+</section>
+
+<section id="conclusions">
+  <h2>Conclusions</h2>
+  <ul>
+    <li>A useful warning can be made from information available at the start of each half hour. The model beats
+      every non-AI rule in the test year, which comes after both training and validation, including on windows where
+      no gap has started yet.</li>
+    <li>The gain comes mainly from combining recent operations with the station, time, schedule and weather, not from
+      a complex model. Logistic regression comes close, and neither model without recent operations reaches the best
+      rule (best {{nolag_best}} vs {{rule_prauc}}).</li>
+    <li>It is an early warning for gaps that are building, not a forecaster of incidents. Sudden gaps on a calm line,
+      weekends and late nights remain weak spots, and most missed gaps were never announced as incidents.</li>
+    <li>At the chosen threshold there are about {{fp_per_tp}} false alarms per correct warning. Whether that is
+      acceptable depends on the use, and a real application would set the threshold from the cost of a false alarm
+      versus a missed gap.</li>
+  </ul>
+</section>
+
+<section id="limitations">
+  <h2>Limitations</h2>
+  <ul>
+    <li><strong>The label is a proxy for the rider's experience.</strong> It is built from departures, so it ignores
+      crowding and trains too full to board. A gap is counted in the window where the train that ends it departs. On
+      the shared trunk, uneven spacing between Ashmont and Braintree trains creates gaps even when each branch is on
+      time.</li>
+    <li><strong>Unobservable periods are excluded.</strong> Days with empty data files and windows with no observable
+      service are left out rather than labelled, so some outages are not in the evaluation at all.</li>
+    <li><strong>Missing headways at Park Street southbound</strong> from {{dq_first}} bias the test labels slightly
+      (see above).</li>
+    <li><strong>Schedules changed during the training period.</strong> Planned weekday departures rose from
+      {{planned_first}} ({{planned_first_month}}) to {{planned_last_train}} ({{planned_last_train_month}}), and the
+      monthly gap rate in training ranged from {{train_month_min}} to {{train_month_max}}. Retraining only on months
+      from {{recent_start}} gave almost the same validation PR-AUC ({{recent_prauc}} vs {{val_prauc}}), but a future schedule
+      change could shift performance again.</li>
+    <li><strong>Weather comes from a reanalysis archive at one point in central Boston.</strong> A live system would
+      have to use real-time observations or forecasts instead, and one point does not describe the branches.</li>
+    <li><strong>Real-time inputs are assumed to be complete and on time.</strong> Feed delays or outages at prediction
+      time would hurt the recent-operations features.</li>
+    <li><strong>One line, one test year, no confidence intervals.</strong> All numbers are point estimates. Results
+      may differ on other lines or in other years.</li>
+    <li><strong>Analyses after the test run are descriptive.</strong> The Kendall/MIT slices, the failure analysis,
+      the Park Street check and the alert matching were done after the single test run. They explain the result but
+      did not change the model, and the Park Street rule was written after the problem was seen.</li>
+    <li><strong>The threshold encodes one trade-off.</strong> It maximises F1 on validation. A real application would
+      set it from the cost of a false alarm versus a missed gap.</li>
+    <li><strong>Incidents cannot be foreseen.</strong> The model only sees the past, so the first window of an
+      unannounced disruption is mostly missed.</li>
+    <li><strong>Data before the training period was not used.</strong> We did not test whether older years would
+      help.</li>
+  </ul>
+</section>
+
+<section id="reproduce">
+  <h2>Reproduce</h2>
+  <p>The code, exact commands and decision log are in {{repo_link}} (see <code>README.md</code> and
+    <code>DECISIONS.md</code>). Dependencies are pinned, random seeds are fixed, no API keys are needed, and raw data is
+    downloaded by scripts rather than committed. The labelled dataset and the stored test predictions are included, so
+    the test metrics can be recomputed without downloading anything (<code>python -m src.verify_test</code>), and the
+    models can be retrained from the dataset. Every number on this
+    page is filled in by <code>src/build_site.py</code> from the result files in <code>results/</code>, and every
+    figure is drawn by the scripts in <code>src/</code>.</p>
+</section>
+</main>
+
+<footer>
+  <p>Data: Massachusetts Bay Transportation Authority (<a href="{{url_license}}">MassDOT Developers License
+    Agreement</a>).
+    <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0). This is an independent
+    student project, not affiliated with or endorsed by the MBTA. It was built with an AI coding assistant; design
+    decisions and the author's approvals are logged in <code>DECISIONS.md</code>.</p>
+</footer>
+</body>
+</html>

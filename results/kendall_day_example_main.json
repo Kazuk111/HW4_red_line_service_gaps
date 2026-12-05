@@ -1,0 +1,17 @@
+{
+  "service_date": 20251203,
+  "northbound (to Alewife)": {
+    "bins": 39,
+    "gap_bins": 13,
+    "caught": 11,
+    "missed": 2,
+    "false_alarms": 13
+  },
+  "southbound (to Ashmont/Braintree)": {
+    "bins": 39,
+    "gap_bins": 11,
+    "caught": 9,
+    "missed": 2,
+    "false_alarms": 10
+  }
+}

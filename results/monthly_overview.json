@@ -1,0 +1,309 @@
+{
+  "months": [
+    {
+      "month": 202401,
+      "split": "train",
+      "bins": 49699,
+      "positives": 2859,
+      "gap_rate": 0.0575263084,
+      "weekday_planned_departures": 4388
+    },
+    {
+      "month": 202402,
+      "split": "train",
+      "bins": 42017,
+      "positives": 2941,
+      "gap_rate": 0.069995478,
+      "weekday_planned_departures": 3819
+    },
+    {
+      "month": 202403,
+      "split": "train",
+      "bins": 46591,
+      "positives": 3014,
+      "gap_rate": 0.0646906055,
+      "weekday_planned_departures": 4388
+    },
+    {
+      "month": 202404,
+      "split": "train",
+      "bins": 47177,
+      "positives": 4031,
+      "gap_rate": 0.0854441783,
+      "weekday_planned_departures": 4690
+    },
+    {
+      "month": 202405,
+      "split": "train",
+      "bins": 43066,
+      "positives": 2921,
+      "gap_rate": 0.0678261273,
+      "weekday_planned_departures": 4179
+    },
+    {
+      "month": 202406,
+      "split": "train",
+      "bins": 44716,
+      "positives": 4650,
+      "gap_rate": 0.1039896234,
+      "weekday_planned_departures": 5065
+    },
+    {
+      "month": 202407,
+      "split": "train",
+      "bins": 40422,
+      "positives": 4420,
+      "gap_rate": 0.1093463955,
+      "weekday_planned_departures": 4207
+    },
+    {
+      "month": 202408,
+      "split": "train",
+      "bins": 45088,
+      "positives": 5200,
+      "gap_rate": 0.1153300213,
+      "weekday_planned_departures": 4778
+    },
+    {
+      "month": 202409,
+      "split": "train",
+      "bins": 39526,
+      "positives": 4305,
+      "gap_rate": 0.1089156505,
+      "weekday_planned_departures": 5124
+    },
+    {
+      "month": 202410,
+      "split": "train",
+      "bins": 50157,
+      "positives": 4491,
+      "gap_rate": 0.089538848,
+      "weekday_planned_departures": 6236
+    },
+    {
+      "month": 202411,
+      "split": "train",
+      "bins": 35592,
+      "positives": 4352,
+      "gap_rate": 0.1222746685,
+      "weekday_planned_departures": 4846
+    },
+    {
+      "month": 202412,
+      "split": "train",
+      "bins": 43441,
+      "positives": 8985,
+      "gap_rate": 0.2068322552,
+      "weekday_planned_departures": 6482
+    },
+    {
+      "month": 202501,
+      "split": "train",
+      "bins": 47187,
+      "positives": 12270,
+      "gap_rate": 0.2600292453,
+      "weekday_planned_departures": 6698
+    },
+    {
+      "month": 202502,
+      "split": "train",
+      "bins": 43381,
+      "positives": 10830,
+      "gap_rate": 0.2496484636,
+      "weekday_planned_departures": 6698
+    },
+    {
+      "month": 202503,
+      "split": "train",
+      "bins": 47451,
+      "positives": 9277,
+      "gap_rate": 0.195506944,
+      "weekday_planned_departures": 6698
+    },
+    {
+      "month": 202504,
+      "split": "train",
+      "bins": 44369,
+      "positives": 8846,
+      "gap_rate": 0.1993734364,
+      "weekday_planned_departures": 5859
+    },
+    {
+      "month": 202505,
+      "split": "train",
+      "bins": 47082,
+      "positives": 7716,
+      "gap_rate": 0.163884287,
+      "weekday_planned_departures": 7226
+    },
+    {
+      "month": 202506,
+      "split": "val",
+      "bins": 46904,
+      "positives": 10069,
+      "gap_rate": 0.2146725226,
+      "weekday_planned_departures": 7218
+    },
+    {
+      "month": 202507,
+      "split": "val",
+      "bins": 42880,
+      "positives": 9833,
+      "gap_rate": 0.2293143657,
+      "weekday_planned_departures": 6800
+    },
+    {
+      "month": 202508,
+      "split": "val",
+      "bins": 48291,
+      "positives": 8253,
+      "gap_rate": 0.1709014102,
+      "weekday_planned_departures": 7279
+    },
+    {
+      "month": 202509,
+      "split": "val",
+      "bins": 45444,
+      "positives": 7702,
+      "gap_rate": 0.1694833201,
+      "weekday_planned_departures": 7449
+    },
+    {
+      "month": 202510,
+      "split": "val",
+      "bins": 50499,
+      "positives": 9150,
+      "gap_rate": 0.1811917068,
+      "weekday_planned_departures": 7454
+    },
+    {
+      "month": 202511,
+      "split": "val",
+      "bins": 42682,
+      "positives": 10242,
+      "gap_rate": 0.2399606391,
+      "weekday_planned_departures": 7128
+    },
+    {
+      "month": 202512,
+      "split": "test",
+      "bins": 45553,
+      "positives": 11823,
+      "gap_rate": 0.2595438281,
+      "weekday_planned_departures": 7439
+    },
+    {
+      "month": 202601,
+      "split": "test",
+      "bins": 43416,
+      "positives": 15389,
+      "gap_rate": 0.354454579,
+      "weekday_planned_departures": 7391
+    },
+    {
+      "month": 202602,
+      "split": "test",
+      "bins": 44639,
+      "positives": 11881,
+      "gap_rate": 0.266157396,
+      "weekday_planned_departures": 7226
+    },
+    {
+      "month": 202603,
+      "split": "test",
+      "bins": 48673,
+      "positives": 10122,
+      "gap_rate": 0.2079592382,
+      "weekday_planned_departures": 6997
+    },
+    {
+      "month": 202604,
+      "split": "test",
+      "bins": 47242,
+      "positives": 7719,
+      "gap_rate": 0.1633927437,
+      "weekday_planned_departures": 7322
+    },
+    {
+      "month": 202605,
+      "split": "test",
+      "bins": 43712,
+      "positives": 6418,
+      "gap_rate": 0.1468246706,
+      "weekday_planned_departures": 6828
+    },
+    {
+      "month": 202606,
+      "split": "test",
+      "bins": 44005,
+      "positives": 7776,
+      "gap_rate": 0.1767071924,
+      "weekday_planned_departures": 7561
+    },
+    {
+      "month": 202607,
+      "split": "test",
+      "bins": 43457,
+      "positives": 7377,
+      "gap_rate": 0.1697540097,
+      "weekday_planned_departures": 5986
+    },
+    {
+      "month": 202608,
+      "split": "test",
+      "bins": 50434,
+      "positives": 7791,
+      "gap_rate": 0.1544791212,
+      "weekday_planned_departures": 7581
+    },
+    {
+      "month": 202609,
+      "split": "test",
+      "bins": 46612,
+      "positives": 8792,
+      "gap_rate": 0.188620956,
+      "weekday_planned_departures": 7804
+    },
+    {
+      "month": 202610,
+      "split": "test",
+      "bins": 50577,
+      "positives": 9446,
+      "gap_rate": 0.186764735,
+      "weekday_planned_departures": 7861
+    },
+    {
+      "month": 202611,
+      "split": "test",
+      "bins": 47542,
+      "positives": 10490,
+      "gap_rate": 0.2206470069,
+      "weekday_planned_departures": 7611
+    }
+  ],
+  "by_split": {
+    "train": {
+      "months": 17,
+      "gap_rate_min": 0.05752630837642608,
+      "gap_rate_max": 0.26002924534299704
+    },
+    "val": {
+      "months": 6,
+      "gap_rate_min": 0.16948332013027023,
+      "gap_rate_max": 0.23996063914530716
+    },
+    "test": {
+      "months": 12,
+      "gap_rate_min": 0.14682467057101026,
+      "gap_rate_max": 0.3544545789570665
+    }
+  },
+  "weekday_planned_departures": {
+    "first_month": 202401,
+    "first_month_value": 4388,
+    "max_value": 7861,
+    "max_month": 202610,
+    "last_train_month": 202505,
+    "last_train_month_value": 7226
+  }
+}

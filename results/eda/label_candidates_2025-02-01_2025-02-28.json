@@ -1,0 +1,335 @@
+{
+  "period": [
+    "2025-02-01",
+    "2025-02-28"
+  ],
+  "route": "Red",
+  "rows": 169265,
+  "service_days": 28,
+  "trips": 11418,
+  "null_rate": {
+    "stop_timestamp": 0.0014,
+    "move_timestamp": 0.0512,
+    "headway_trunk_seconds": 0.0747,
+    "scheduled_headway_trunk": 0.0159,
+    "travel_time_seconds": 0.0526,
+    "scheduled_travel_time": 0.0608,
+    "scheduled_departure_time": 0.0023
+  },
+  "added_trip_row_share": 0.2509,
+  "lateness_vs_schedule_min_by_trip_type": {
+    "scheduled_trips": {
+      "p5": -1.4,
+      "p50": 8.2,
+      "p95": 29.967,
+      "n": 126684
+    },
+    "added_trips": {
+      "p5": -5.783,
+      "p50": 8.633,
+      "p95": 29.25,
+      "n": 41961
+    }
+  },
+  "scheduled_trip_lateness_min_first_vs_last_stop": {
+    "first_stop": {
+      "p5": -13.005,
+      "p50": 0.183,
+      "p95": 18.688,
+      "n": 7755
+    },
+    "last_stop": {
+      "p5": -1.7,
+      "p50": 10.933,
+      "p95": 35.722,
+      "n": 7755
+    }
+  },
+  "headway_null_rate_terminals_by_direction": {
+    "Alewife|North": 0.9998,
+    "Alewife|South": 0.0156,
+    "Ashmont|North": 0.0932,
+    "Ashmont|South": 1.0,
+    "Braintree|North": 0.119,
+    "Braintree|South": 1.0
+  },
+  "headway_null_rate_non_terminals": 0.0102,
+  "nonpositive_values": {
+    "headway_trunk_seconds<=0": 0,
+    "travel_time_seconds<=0": 0
+  },
+  "stations_seen": 22,
+  "unknown_stations": [],
+  "planned_hw_vs_lamp_sched_on_scheduled_trips": {
+    "share_equal": 0.7248,
+    "abs_diff_min": {
+      "p50": 0.0,
+      "p90": 1.0,
+      "p99": 2.0,
+      "n": 123249
+    }
+  },
+  "planned_hw_null_rate": 0.1032,
+  "headway": {
+    "usable_rows": 141179,
+    "usable_share_of_rows": 0.8341,
+    "planned_headway_min": {
+      "p10": 5.0,
+      "p50": 6.0,
+      "p90": 12.0,
+      "n": 141179
+    },
+    "actual_headway_min": {
+      "p50": 6.883,
+      "p75": 10.117,
+      "p90": 13.767,
+      "p95": 16.6,
+      "p99": 24.233,
+      "n": 141179
+    },
+    "ratio": {
+      "p50": 1.033,
+      "p75": 1.4,
+      "p90": 1.844,
+      "p95": 2.178,
+      "p99": 3.025,
+      "n": 141179
+    },
+    "excess_min": {
+      "p50": 0.233,
+      "p75": 2.633,
+      "p90": 5.6,
+      "p95": 7.967,
+      "p99": 14.62,
+      "n": 141179
+    },
+    "event_share": {
+      "ratio>=1.5": 0.2051,
+      "ratio>=2": 0.072,
+      "ratio>=3": 0.0106,
+      "excess>=3min": 0.2235,
+      "excess>=5min": 0.1218,
+      "excess>=10min": 0.0284,
+      "ratio>=2_and_excess>=5min": 0.072
+    }
+  },
+  "travel_time": {
+    "usable_rows": 157737,
+    "usable_share_of_rows": 0.9319,
+    "segments": 64,
+    "actual_segment_time_min": {
+      "p50": 1.633,
+      "p75": 2.217,
+      "p90": 3.3,
+      "p95": 4.967,
+      "p99": 7.317,
+      "n": 157737
+    },
+    "scheduled_segment_time_min": {
+      "p10": 2.0,
+      "p50": 2.0,
+      "p90": 4.0,
+      "n": 157484
+    },
+    "actual_over_scheduled_ratio": {
+      "p50": 0.65,
+      "p75": 0.84,
+      "p90": 1.067,
+      "p95": 1.267,
+      "p99": 2.25,
+      "n": 157484
+    },
+    "share_faster_than_schedule": 0.8621,
+    "excess_over_usual_min": {
+      "p50": 0.0,
+      "p75": 0.083,
+      "p90": 0.533,
+      "p95": 1.375,
+      "p99": 4.2,
+      "n": 157737
+    },
+    "event_share": {
+      "excess>=1min": 0.0653,
+      "excess>=2min": 0.032,
+      "excess>=3min": 0.0177,
+      "excess>=5min": 0.0073
+    }
+  },
+  "bin_level": {
+    "bin_minutes": 30,
+    "n_bins_with_data": 46100,
+    "prevalence": {
+      "a_hw2x_5min": 0.2479,
+      "a_hw2x": 0.2479,
+      "b_tt3min": 0.0472,
+      "b_tt5min": 0.0214
+    },
+    "agreement_on_bins_with_both": {
+      "n": 34972,
+      "P(b_tt3min | a_hw2x_5min)": 0.0571,
+      "P(a_hw2x_5min | b_tt3min)": 0.3862,
+      "jaccard": 0.0524
+    },
+    "sensitivity_headway_label": {
+      "bin15min_ratio>=1.5_and_excess>=5min": 0.2275,
+      "bin15min_ratio>=2_and_excess>=5min": 0.1405,
+      "bin15min_ratio>=3_and_excess>=5min": 0.0208,
+      "bin30min_ratio>=1.5_and_excess>=5min": 0.3918,
+      "bin30min_ratio>=2_and_excess>=5min": 0.2479,
+      "bin30min_ratio>=3_and_excess>=5min": 0.039,
+      "bin60min_ratio>=1.5_and_excess>=5min": 0.5784,
+      "bin60min_ratio>=2_and_excess>=5min": 0.386,
+      "bin60min_ratio>=3_and_excess>=5min": 0.0692
+    }
+  },
+  "prevalence_by_hour": {
+    "a_hw2x_5min": {
+      "4": NaN,
+      "5": 0.069,
+      "6": 0.218,
+      "7": 0.233,
+      "8": 0.285,
+      "9": 0.248,
+      "10": 0.166,
+      "11": 0.17,
+      "12": 0.196,
+      "13": 0.172,
+      "14": 0.241,
+      "15": 0.272,
+      "16": 0.271,
+      "17": 0.308,
+      "18": 0.306,
+      "19": 0.32,
+      "20": 0.264,
+      "21": 0.307,
+      "22": 0.258,
+      "23": 0.253,
+      "24": 0.329,
+      "25": 0.302
+    },
+    "b_tt3min": {
+      "4": 0.0,
+      "5": 0.014,
+      "6": 0.036,
+      "7": 0.043,
+      "8": 0.04,
+      "9": 0.057,
+      "10": 0.052,
+      "11": 0.04,
+      "12": 0.041,
+      "13": 0.041,
+      "14": 0.05,
+      "15": 0.045,
+      "16": 0.049,
+      "17": 0.059,
+      "18": 0.058,
+      "19": 0.052,
+      "20": 0.053,
+      "21": 0.056,
+      "22": 0.053,
+      "23": 0.041,
+      "24": 0.038,
+      "25": 0.097
+    }
+  },
+  "prevalence_by_dow": {
+    "a_hw2x_5min": {
+      "Friday": 0.208,
+      "Monday": 0.236,
+      "Saturday": 0.222,
+      "Sunday": 0.272,
+      "Thursday": 0.23,
+      "Tuesday": 0.294,
+      "Wednesday": 0.277
+    },
+    "b_tt3min": {
+      "Friday": 0.044,
+      "Monday": 0.052,
+      "Saturday": 0.043,
+      "Sunday": 0.048,
+      "Thursday": 0.047,
+      "Tuesday": 0.046,
+      "Wednesday": 0.05
+    }
+  },
+  "prevalence_by_station": {
+    "a_hw2x_5min": {
+      "Alewife": 0.23,
+      "Andrew": 0.351,
+      "Ashmont": 0.096,
+      "Broadway": 0.335,
+      "Braintree": 0.118,
+      "Charles/MGH": 0.319,
+      "Central": 0.282,
+      "Davis": 0.27,
+      "Downtown Crossing": 0.331,
+      "Fields Corner": 0.126,
+      "Harvard": 0.29,
+      "JFK/UMass": 0.395,
+      "Kendall/MIT": 0.305,
+      "North Quincy": 0.121,
+      "Park Street": 0.326,
+      "Porter": 0.258,
+      "Quincy Adams": 0.127,
+      "Quincy Center": 0.132,
+      "Savin Hill": 0.121,
+      "Shawmut": 0.128,
+      "South Station": 0.329,
+      "Wollaston": 0.119
+    },
+    "b_tt3min": {
+      "Alewife": 0.177,
+      "Andrew": 0.045,
+      "Ashmont": 0.031,
+      "Broadway": 0.052,
+      "Braintree": 0.217,
+      "Charles/MGH": 0.012,
+      "Central": 0.013,
+      "Davis": 0.036,
+      "Downtown Crossing": 0.019,
+      "Fields Corner": 0.002,
+      "Harvard": 0.163,
+      "JFK/UMass": 0.078,
+      "Kendall/MIT": 0.003,
+      "North Quincy": 0.028,
+      "Park Street": 0.009,
+      "Porter": 0.05,
+      "Quincy Adams": 0.037,
+      "Quincy Center": 0.037,
+      "Savin Hill": 0.027,
+      "Shawmut": 0.103,
+      "South Station": 0.012,
+      "Wollaston": 0.029
+    }
+  },
+  "prevalence_by_day": {
+    "describe": {
+      "a_hw2x_5min": {
+        "p10": 0.175,
+        "p50": 0.25,
+        "p90": 0.313,
+        "n": 28
+      },
+      "b_tt3min": {
+        "p10": 0.026,
+        "p50": 0.049,
+        "p90": 0.06,
+        "n": 28
+      }
+    },
+    "top5_days_a": {
+      "20250209": 0.378,
+      "20250207": 0.341,
+      "20250218": 0.316,
+      "20250202": 0.312,
+      "20250203": 0.305
+    }
+  },
+  "kendall_mit": {
+    "n_bins": 2210,
+    "prevalence": {
+      "a_hw2x_5min": 0.3049,
+      "b_tt3min": 0.0032
+    }
+  }
+}
