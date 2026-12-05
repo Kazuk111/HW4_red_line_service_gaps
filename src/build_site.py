@@ -35,7 +35,7 @@ SITE_TEMPLATE = Path(__file__).with_name("site_template.html")
 SITE_CSS = Path(__file__).with_name("site.css")
 
 # Set before publishing; the page omits what is not set.
-REPO_URL: str | None = None
+REPO_URL: str | None = "https://github.com/Kazuk111/HW4_red_line_service_gaps"
 AUTHOR: str | None = None
 # The license document that https://www.mbta.com/developers links to (checked 2026-12-04).
 LICENSE_URL = "https://www.mass.gov/files/documents/2017/10/27/develop_license_agree_0.pdf"

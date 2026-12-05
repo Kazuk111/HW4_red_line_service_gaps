@@ -5,10 +5,10 @@ For each Red Line station, direction and 30-minute window, the model predicts wh
 It is evaluated on a later time period than it was trained on and compared against non-AI baselines.
 Design decisions and the alternatives considered are logged in [`DECISIONS.md`](DECISIONS.md).
 
-> Status: work in progress. The pipeline, the one-time test evaluation, the Phase 2 analysis (Kendall/MIT and
-> failure analysis), the post-hoc comparison with MBTA service alerts and a first version of the webpage
-> (`docs/`) are done. The webpage is not published yet and has no repository link (`REPO_URL` in
-> `src/build_site.py`).
+**Webpage:** <https://kazuk111.github.io/HW4_red_line_service_gaps/> (GitHub Pages, built from `docs/`)
+
+> Status: the pipeline, the one-time test evaluation (2026-12-01), the Phase 2 analysis (Kendall/MIT and failure
+> analysis), the post-hoc comparison with MBTA service alerts and the webpage are done.
 
 ## Data sources
 | Data | Source | License / terms |
